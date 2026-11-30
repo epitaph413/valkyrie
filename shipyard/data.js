@@ -1,4 +1,4 @@
-/* Valkyrie Shipyard: numbers from the game (0.25.0), designs from the ship style guide. */
+/* Valkyrie Shipyard: numbers from the game (0.26.0), designs from the ship style guide. */
 const YD = {
 "races": {
 "pell": {
@@ -783,6 +783,27 @@ const YD = {
 "sub": "First Architect work",
 "text": "A broken ring of twelve obsidian arcs with an iris of eight blades round a core of violet light, more than a thousand kilometres across in the game. It wakes as the cage round the Old Void weakens.",
 "race": "void"
+},
+{
+"file": "static_works_yard.glb",
+"title": "Shipyard",
+"sub": "Strategic installation",
+"race": "static",
+"text": "A slipway fourteen kilometres long: two truss rails, six gantry arches with crane trolleys, and a hull half-plated in the cradle. Each power has six. Wreck one and its capital ships come slower for about two hours."
+},
+{
+"file": "static_works_foundry.glb",
+"title": "Foundry",
+"sub": "Strategic installation",
+"race": "static",
+"text": "A furnace drum ringed with lit slag ports, fed whole rocks through the funnel at the bow, with two stacks and radiator vanes. Each power has five. Wreck one and that side's holds recover slower."
+},
+{
+"file": "static_works_depot.glb",
+"title": "Supply depot",
+"sub": "Strategic installation",
+"race": "static",
+"text": "A spindle with three racks of containers, fuel spheres at each end and lit docking arms. Each power has ten. Wreck one and the attacks it supplies come rarer and weaker."
 }
 ]
 };

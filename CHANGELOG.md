@@ -2,6 +2,32 @@
 
 What changed in each version of Valkyrie, newest first. Dates are Brisbane time.
 
+## 0.26.0 (2026-11-30): Sabotage
+
+- **Every strategic asset is a real installation now.** Each shipyard, foundry and supply depot has its own site in its system (plot a jump to it like any other site). Three new Blender models:
+  - **Shipyard:** a slipway fourteen kilometres long, with two truss rails, six gantry arches with crane trolleys, and a hull half-plated in the cradle.
+  - **Foundry:** a furnace drum ringed with lit slag ports, fed whole rocks through a funnel at the bow, with two stacks and radiator vanes.
+  - **Supply depot:** a spindle with three racks of containers, fuel spheres at each end, and lit docking arms.
+  - They are industrial and nobody's in particular; the owner's colours hang on them in lights. Two gun platforms and a picket guard each one, and the installation has two batteries of its own.
+- **Wreck one** (bring its structure down, or breach its reactor) and it counts for no one for about two hours of war:
+  - a **depot** gone no longer supplies the attacks within two lanes of it;
+  - a **shipyard** gone makes second capital ships less likely and holding fleets slower to rebuild;
+  - a **foundry** gone makes that side's holds recover slower.
+- **What it pays:** the other power pays a bounty when you dock (about ¢5,000 to ¢8,000, more for higher-tier owners) and +1,000 standing or more. The owner takes 2,000 standing off you. Infamy too.
+  - If you are on good terms with the owner, its guards leave you alone until you open fire.
+  - In disable mode the gunner goes for the power plant first, to darken both batteries.
+- **The powers raid each other** near the front, about once every half hour of war. Some raids succeed, and some are beaten off. Gateways are harder to raid.
+- **Where you see it:**
+  - On the maps, a wrecked asset's badge is crossed out in red.
+  - The War tab's Strategic assets box lists what is wrecked and for how long.
+  - Pick a system to see its installation, or how long its rebuild has left.
+  - Wrecks, beaten-off raids and rebuilds come to you in the war news.
+- **Sabotage contracts** on the Tarsis board, one on every board: wreck a named installation of the other side for the bounty, standing and a part.
+- **Balance:** the war is unchanged, measured over 12 hours with the raids on. A battle every 13.4 minutes, defenders won 34 of 54, a front change every 36 minutes and a breach every 18.5.
+- **Fixed:** a part won from a board contract crashed the receipt at the dock (since 0.23.0).
+- **The Shipyard** (main menu, the website and the program of its own) has the three installations.
+- **Multiplayer:** protocol 15, so everyone needs 0.26.0. Friends in a hosted game see the wrecks and rebuilds too.
+
 ## 0.25.1 (2026-11-30): Main menu and Shipyard
 
 - **The Shipyard is on the main menu** of the app (Host a game, Join a game, Play solo, Shipyard). It shows every ship and station in the war in 3D: each one's design, its numbers in the game, the systems you can target, and true-scale line-ups by race or by class. The models are the game's own. **Main menu** (or F10, or Esc) takes you back.
