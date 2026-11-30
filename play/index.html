@@ -731,7 +731,7 @@ const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: 
    multiplayer state and the PC's graphics details, shows the player exactly what will be sent, and sends it to the
    developer through a form service. Only that service knows where it goes: the game holds a form ID, never an
    address. Without a form ID or a connection, the player can save the report as a file or copy it instead. */
-const NET_PROTO = 12;   // bump when what host and clients send each other changes
+const NET_PROTO = 13;   // bump when what host and clients send each other changes
 const REPORT_FORM = (window.VALK_REPORT_FORM || 'maeoazzg').replace(/^__.*__$/, '');
 const VLOG = { lines: [], errors: 0, t0: Date.now(), frames: [], lastNet: '' };
 const VALK_VERSION0 = (document.currentScript && (document.currentScript.textContent.match(new RegExp('const VALK_' + 'VERSION = .([0-9][^\x27]*).')) || [])[1]) || '?';
@@ -857,6 +857,7 @@ function crashPrompt() {
 
 /* ---------- What's new: shown once after an update, and any time from the station ---------- */
 const NEWS = [
+  { v: '0.24.0', title: 'Lamplighters', items: ['<b>Void-grown parts.</b> What you strip from fauna wrecks is grown, not built, and some of it beats anything built: the <b>lamp-eye</b> (sensors that see as well inside the cage as out of it), the <b>glow-lance</b> (a maser that trips and burns a fifth harder), the <b>gravity frill</b> of stalkers and Maws (a damping projector that grips 30% harder and reaches 60 km further) and <b>lightless hide</b> (a stealth skin half as quiet again).', '<b>Lamp sacs.</b> A stalker carries one and a Maw three: the light they hunt by is the light the wardens drink. Strip them from the wrecks.', '<b>Relight the cage.</b> Take lamp sacs to a warden\'s pylon, slow down within 30 km of it and press G: every lamp settles that warden by 5%, and the Orrin <b>Lamplighters</b> pay ¢900 for it. Fewer breaches, for everyone.', '<b>A Gate shard</b> given to a warden does far more: that warden +40%, every other warden +8%, and the Seraphine notice.', '<b>The Elysian Gate</b> hangs in the sky at Elysian, a new Blender model: a broken ring more than a thousand kilometres across. It wakes as the cage weakens: the weaker the wardens, the brighter its core.', 'Wardens brighten as they mend and flare when you feed them. Friends in a hosted game now see the wardens and the Gate too.', '<b>Lamplighters\' contracts</b> on the Tarsis board, in the void slot every other pair of boards: pour N lamps into a named warden for a void-grown part.', 'Multiplayer protocol 13: everyone needs 0.24.0.'] },
   { v: '0.23.0', title: 'The Tarsis board', items: ['<b>The mission board rotates.</b> Every two hours of real time the Orrin post a fresh board at Tarsis: new targets, new places, new conditions and new rewards. A countdown shows when the next one goes up.', 'Each board has a <b>hunt in each of five tiers</b>, I to V, from close-in 5th-tier ships to Apex ones far out, plus a <b>cull</b> in the Old Void and an <b>operation</b> for one of the powers: wreck their enemies at flash points, or tap one of the enemy\'s relays.', 'Contracts roll <b>conditions</b> that make them harder and pay more: wingmates, up-armoured, runs silent, skittish, and a swift bonus for finishing within 20 minutes of launching. Capture still pays half as much again.', '<b>Rewards rotate too</b>: a salvaged part from the target\'s own race, a seal or a writ for your next sortie, Orrin war-wire time or a cash bonus, on top of the pay and standing.', 'An <b>elite bounty</b> runs for a week at a time, Monday to Monday: an Apex ship with escorts and armour, and the biggest purse on the board.', 'Every captain sees the same board, so friends in a hosted game can hunt the same target. A contract you have taken is honoured until you finish or drop it, even after the board moves on. Three contracts at a time, standing orders included.', 'The old contracts stay as <b>standing orders</b>.', 'Multiplayer protocol 12: everyone needs 0.23.0.'] },
   { v: '0.22.0', title: 'Old Void, New Threats', items: ['<b>The galaxy is bigger</b>: 72 systems, up from 32. Every race has more space, there are four new neutral worlds, and the front is longer.', '<b>The Old Void</b>: a dark sixteen light years across in the south, where nobody can hold ground. Eight Architect <b>wardens</b> stand round it, each in its own exclusion zone. Together they are the cage.', '<b>Void fauna</b> live inside it and hunt anything that comes in. Motes hunt in shoals, stalkers are long eels with mandibles, and a Maw is a leviathan that sheds brood. They are quiet, they never run or surrender, and inside the cage your sensors see late and faint.', '<b>The cage is failing.</b> Every battle the war fights drains the wardens. When one weakens, fauna <b>breach</b> into the inhabited system next door and attack its holding fleet. Lose there, and the hold drops. Nobody gains ground from it, but the next attack finds the system weaker.', 'Help shut a breach and the Orrin pay ¢1,000. They also pay a bounty on every fauna kill, and kills in an exclusion zone let its warden settle. The War tab shows the cage, and the map shows breaches as news of them reaches you.', 'Something very large sleeps at the Hollow, in the middle of the dark.', 'Multiplayer protocol 11: everyone needs 0.22.0.'] },
   { v: '0.21.0', title: 'A second sortie, and a war that moves', items: ['<b>Second sortie (relays)</b> at the station: jump to the nearest relay, sync with it, watch your map catch up, tap it, and sell what you took.', 'Relays and network ships leave a captain in good standing alone. At Neutral they share public news only; at Known (1,000) they share everything. Below that, you can tap them.', '<b>The Orrin war wire</b> (War tab, ¢200 an hour): five correspondents\' cutters watch the front and race home to Tarsis. Subscribers typically hear of a battle within about six minutes of it starting, sometimes before it starts, while its fleets are still massing. Everyone else hears ten minutes after them.', 'Orrin traders now swap public news with every relay they pass, so Tarsis hears of every battle. There are four of them now.', 'The front moves: a system you lose ground on stays weak for hours, and attackers go for the weak points their reports tell them about. Expect a system to change hands about once an hour of play.', 'The Orrin broker pays for real intelligence (fleets, network ships, holding fleets, Remnants), not for public news.'] },
@@ -2435,7 +2436,7 @@ RACE.vorrakai.capital = function (m, b, E, rng, K) {
    goes, LIGHT_* / NAV_* nodes carry the lights, SPIN_* nodes turn, ORGAN pulses, FIELD is the damper's halo. */
 const GLB_ALL = ['pell', 'tessari', 'ilk', 'myrr', 'seraphine', 'dustborn', 'krell', 'grael', 'vashkar', 'vorrakai']
   .flatMap(f => ['picket', 'frigate', 'destroyer', 'carrier', 'craft'].map(c => f + ':' + c))
-  .concat(['seraphine:capital', 'vorrakai:capital', 'static:station', 'vashkar:base', 'vashkar:pds', 'static:rocks', 'void:picket', 'void:destroyer', 'void:capital', 'void:craft', 'static:warden']);
+  .concat(['seraphine:capital', 'vorrakai:capital', 'static:station', 'vashkar:base', 'vashkar:pds', 'static:rocks', 'void:picket', 'void:destroyer', 'void:capital', 'void:craft', 'static:warden', 'static:gate']);
 const GLB = {}, GLB_ASKED = {}, GLB_SET = new Set(window.VALK_MODELS || GLB_ALL);
 function glbKey(fac, cls) {
   if (cls === 'station') return 'static:station';
@@ -2976,11 +2977,11 @@ const SLOT_OF_MOD = { BRIDGE: 'bridge', RAIL: 'rail', MASER: 'maser', MSL: 'msl'
 function partTypeFor(s, id) {
   if (s.cls === 'craft') return null;
   if (GUN_IDS.includes(id)) return s.cls === 'pds' ? 'rail' : s.Fa.kind;
-  if (id === 'BRIDGE') return FRAME[s.cls] && s.cls !== 'magpie' ? 'bridge' : null;   // a capital's bridge is too big to fly: it sells
+  if (id === 'BRIDGE') return FRAME[s.cls] && s.cls !== 'magpie' && s.fac !== 'void' ? 'bridge' : null;   // nobody flies a mote's nerve-knot   // a capital's bridge is too big to fly: it sells
   return { MSL: 'msl', PD: 'pd', SENSORS: 'sensors', DRIVE: 'drive', JUMP: 'jump', DAMP: 'damp', HANGAR: 'hold', HULL: 'hull', SKIN: 'stealth' }[id] || null;
 }
 const partVal = (type, tier, cond) => Math.round(SLOTS[type].val * Math.pow(PW(tier), 1.2) * (0.15 + 0.85 * cond / 100) / 10) * 10;
-const partLabel = p => (p.fac === 'architect' ? ARCH_NAME[p.type] || 'Architect part' : TIERS[p.tier] + ' tier ' + SLOTS[p.type].name.toLowerCase()) + ' · ' + Math.round(p.cond) + '%';
+const partLabel = p => (p.fac === 'architect' ? ARCH_NAME[p.type] || 'Architect part' : p.fac === 'void' ? (VOID_PNAME[p.type] || 'Void-grown part') + ', ' + TIERS[p.tier] + ' tier' : TIERS[p.tier] + ' tier ' + SLOTS[p.type].name.toLowerCase()) + ' · ' + Math.round(p.cond) + '%';
 const partFrom = p => FACTIONS[p.fac] ? FACTIONS[p.fac].name : 'Orrin';
 const SAVE_KEY = 'valkyrie-drift-v4';
 const human = type => ({ type, tier: 0, cond: 100, fac: 'orrin' });
@@ -3041,6 +3042,7 @@ function partNums(k, p) {
 const nfmt = (v, d) => v.toFixed(d);
 function makerOf(p) {
   const F = FACTIONS[p.fac];
+  if (isVoidP(p)) return { name: 'The Old Void', note: 'grown, not built: cut from fauna', bloc: null, col: FACTIONS.void.col };
   if (isArch(p)) return { name: 'The First Architects', note: 'cut from a Remnant; origin unknown', bloc: null, col: F.col };
   if (!F || p.fac === 'orrin') return { name: partFrom(p), note: 'human-made, Tarsis Ring', bloc: null };
   return { name: F.name, note: BLOCS[F.bloc] ? BLOCS[F.bloc].name : 'independent', bloc: F.bloc, col: F.col };
@@ -3362,8 +3364,8 @@ function slotStats(k, p) {
     sensors: 'Quality ' + (0.95 * (1 + 0.35 * t) * e).toFixed(2), drive: 'Flank ' + (6.2 * (1 + 0.12 * t) * (0.7 + 0.3 * p.cond / 100)).toFixed(1) + ' km/s',
     jump: (isArch(p) ? OUR.jump(p).ly : 6.5 + 2.2 * t).toFixed(1) + ' ly, ' + (6 * (1 - 0.15 * t) + 4 * (1 - 0.15 * t)).toFixed(1) + ' s to spool' + (p.cond < 75 ? ', +' + Math.round((75 - p.cond) / 1.5) + '% tear risk on every jump' : '') + (isArch(p) ? ' · ignores 65% of any damping field' : ''),
     damp: 'Strength ' + ((0.5 + 0.2 * t) * e).toFixed(2) + ' to ' + (90 + 10 * t) + ' km', hull: 'Hull ' + Math.round(100 * DM(t) * (0.5 + 0.5 * p.cond / 100)) + ', ' + TIERS[t] + ' tier armour',
-    stealth: 'Signature ×' + (1 - 0.1 * (t + 1) * e).toFixed(2), hold: Math.round((6 + 4 * t) * (0.5 + 0.5 * p.cond / 100)) + ' bays',
-    bridge: frameLabel(p) + (OUR.crew(p) >= 1.005 ? ' · crew ' + Math.round((OUR.crew(p) - 1) * 100) + '% sharper' : '') }[k];
+    stealth: 'Signature ×' + (1 - (isVoidP(p) ? 0.15 : 0.1) * (t + 1) * e).toFixed(2), hold: Math.round((6 + 4 * t) * (0.5 + 0.5 * p.cond / 100)) + ' bays',
+    bridge: frameLabel(p) + (OUR.crew(p) >= 1.005 ? ' · crew ' + Math.round((OUR.crew(p) - 1) * 100) + '% sharper' : '') }[k] + (isVoidP(p) && VOID_PNOTE[k] ? ' · ' + VOID_PNOTE[k] : '');
 }
 /* ---------- standing with the two powers ---------- */
 const RANKS = [[-5000, 'Hunted'], [-1000, 'Disfavoured'], [0, 'Neutral'], [1000, 'Known'], [3000, 'Trusted'], [6000, 'Sworn'], [10000, 'Exalted']];
@@ -3733,7 +3735,7 @@ function sigOf(s) {
   if (G.t - s.lastFire < 3) v += 1.3; v += j === 'spooling' || j === 'ready' ? 1 : j === 'charging' ? 0.4 : 0; if (s.dampOn) v += 0.4;
   return v * (s.CL.static ? 1 : s.def.sig);
 }
-const ourQ = ping => (SITE && VOID_KIND(SITE.sys) === 'deep' ? 0.7 : 1) * OUR.sq() * (fn(US, 'SENSORS') ? Math.pow(US.mods.SENSORS.hp / 100, 0.7) : 0.25) * (ping ? 2.2 : 1);
+const ourQ = ping => (SITE && VOID_KIND(SITE.sys) === 'deep' && !isVoidP(part('sensors')) ? 0.7 : 1) * OUR.sq() * (fn(US, 'SENSORS') ? Math.pow(US.mods.SENSORS.hp / 100, 0.7) : 0.25) * (ping ? 2.2 : 1);
 const npcQ = (s, ping) => (fn(s, 'SENSORS') ? s.def.sensor * Math.pow(s.mods.SENSORS.hp / 100, 0.7) : 0.22) * (ping ? 2.2 : 1);
 function detectP(obs, q, range, tgt, sig) { const d = obs.distanceTo(tgt), rf = Math.exp(-(d / range) * (d / range)); return clamp(1 - Math.exp(-2.2 * sig * rf * occlusion(obs, tgt) * q), 0, 0.97); }
 /* A track is a snapshot of where the light said she was, and when, carried forward on her last known velocity. */
@@ -5590,10 +5592,10 @@ function buildWarden() {
   return g;
 }
 function voidScene(sys, site) {
-  voidUnscene(); const K = VOID_KIND(sys); if (!K) return;
+  voidUnscene(); if (sys === 'elysian') gateScene(); const K = VOID_KIND(sys); if (!K) return;
   if (K === 'rim' && site === 'warden') {
     const src = GLB['static:warden']; let g; if (src) { g = src.scene.clone(true); g.scale.setScalar(1); } else g = buildWarden();
-    g.position.set(0, 60, -900); scene.add(g); VOID_SCN.push(g);
+    g.position.set(0, 60, -900); g.userData.ward = sys; scene.add(g); VOID_SCN.push(g);
   } else if (K === 'rim') glbWant('static:warden');
   if (sys === 'hollow') {   // something very large, very far off, and not quite still
     const src = GLB['void:capital'], g = src ? src.scene.clone(true) : (() => { const q = new T.Group(); const b = new T.Mesh(new T.SphereGeometry(60, 24, 16), std(0x07050c, { roughness: 0.9, metalness: 0.1, emissive: 0x1a1030, emissiveIntensity: 0.4 })); b.scale.set(1, 0.7, 2.8); q.add(b); return q; })();
@@ -5663,7 +5665,7 @@ function bbMake(win) {
   if (BB_CACHE.has('w' + win)) return BB_CACHE.get('w' + win);
   const r = mulberry32(90001 + win * 7919), pick = a => a[Math.floor(r() * a.length)], used = new Set(), out = [];
   for (let k = 0; k < 5; k++) out.push(bbHunt('bb' + win + '-' + k, BB_BANDS[k], r, pick, used, win));
-  out.push(bbCull('bb' + win + '-5', r, pick, win));
+  out.push(win >= BB_LIGHT0 && Math.floor(win / 2) % 2 ? bbLightC('bb' + win + '-5', r, pick, win) : bbCull('bb' + win + '-5', r, pick, win));
   out.push(win % 2 ? bbTap('bb' + win + '-6', r, pick, win) : bbWar('bb' + win + '-6', r, pick, win));
   BB_CACHE.set('w' + win, out); return out;
 }
@@ -5761,7 +5763,7 @@ function bbTapped(R) {
 /* At the dock: pay out what is finished, bank what is not. */
 function bbSettle(c, lines, rep, mult, o) {
   const B = bbSave(), b = bbGet(c.id); if (!b || B.done[c.id]) return;
-  if (b.kind === 'cull' || b.kind === 'war') { B.prog[c.id] = (B.prog[c.id] || 0) + (c.n || 0); if (B.prog[c.id] < b.n) { lines.push(['Board: ' + b.title + ', ' + B.prog[c.id] + ' of ' + b.n + ' so far', 0]); return; } }
+  if (b.kind === 'cull' || b.kind === 'war' || b.kind === 'light') { B.prog[c.id] = (B.prog[c.id] || 0) + (c.n || 0); if (B.prog[c.id] < b.n) { lines.push(['Board: ' + b.title + ', ' + B.prog[c.id] + ' of ' + b.n + ' so far', 0]); return; } }
   let pay = b.pay, bonus = []; if (b.kind === 'hunt' && c.how === 'captured') { pay *= 1.5; bonus.push('captured'); } if (b.swift && c.t != null && c.t <= 1200) { pay *= 1.25; bonus.push('swift'); }
   pay = Math.round(pay * mult / 50) * 50; lines.push(['Board: ' + b.title + (bonus.length ? ' (' + bonus.join(', ') + ')' : ''), pay]);
   if (b.by !== 'orrin' && b.rep) { rep[b.by] += b.rep; rep[OTHER_BLOC[b.by]] -= Math.round(b.rep / 2); }
@@ -5775,11 +5777,11 @@ function bbSettle(c, lines, rep, mult, o) {
 /* ---------- the board itself ---------- */
 const bbClock = () => { const ms = (bbWin() + 1) * BB_PERIOD - Date.now(), h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000); return (h ? h + ' h ' : '') + m + ' min'; };
 const bbWeekClock = () => { const ms = (bbWeek() + 1) * BB_WEEK + BB_WEEK0 - Date.now(), d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000); return (d ? d + ' d ' : '') + h + ' h'; };
-function bbWhere(b) { return b.kind === 'hunt' ? siteOf(b.tgt.sys, b.tgt.site).name + ', ' + SYSTEMS[b.tgt.sys].name + ' · ' + lyDist('tarsis', b.tgt.sys).toFixed(1) + ' ly' : b.kind === 'cull' ? SYSTEMS[b.sys].name + ' · ' + lyDist('tarsis', b.sys).toFixed(1) + ' ly' : 'Anywhere'; }
+function bbWhere(b) { return b.kind === 'hunt' ? siteOf(b.tgt.sys, b.tgt.site).name + ', ' + SYSTEMS[b.tgt.sys].name + ' · ' + lyDist('tarsis', b.tgt.sys).toFixed(1) + ' ly' : b.kind === 'cull' || b.kind === 'light' ? SYSTEMS[b.sys].name + ' · ' + lyDist('tarsis', b.sys).toFixed(1) + ' ly' : 'Anywhere'; }
 function bbRow(b, held) {
   const B = bbSave(), taken = B.taken.includes(b.id), done = !!B.done[b.id], full = takenN() >= 3, prog = B.prog[b.id] || 0;
   const who = b.by === 'orrin' ? 'Orrin exchange' : BLOCS[b.by].name, R = b.kind === 'hunt' ? FACTIONS[b.tgt.fac] : null;
-  const tag = b.kind === 'hunt' ? esc(R.name) + ' · ' + esc(TIERN[b.t]) + ' · ' + esc(CLASSES[b.tgt.cls].name) : b.kind === 'cull' ? 'Void fauna · ' + b.n + ' kills' : b.kind === 'war' ? 'Flash points · ' + b.n + ' wrecks' : 'Spying · one clean tap';
+  const tag = b.kind === 'hunt' ? esc(R.name) + ' · ' + esc(TIERN[b.t]) + ' · ' + esc(CLASSES[b.tgt.cls].name) : b.kind === 'light' ? 'Lamplighters · ' + b.n + ' lamps' : b.kind === 'cull' ? 'Void fauna · ' + b.n + ' kills' : b.kind === 'war' ? 'Flash points · ' + b.n + ' wrecks' : 'Spying · one clean tap';
   const mods = b.mods.map(m => '<span class="bb-mod" title="' + esc(BB_MODS[m].desc) + '">' + esc(BB_MODS[m].name) + '</span>').join('');
   return '<li class="bounty bb-row" data-k="' + (taken ? 'taken' : done ? 'done' : '') + '"><div><p class="b-race"><span class="bb-band" style="--c:' + b.col + '">' + esc(b.band) + '</span> ' + (R ? '<i style="background:' + R.col + '"></i>' : '') + tag + '</p><p class="b-name">' + esc(b.title) + '</p></div>'
     + '<div class="b-side"><span class="b-pay">' + money(b.pay) + '</span><span class="hint">' + esc(who) + '</span></div>'
@@ -5799,6 +5801,104 @@ function bbTake(id) { const B = bbSave(); if (takenN() >= 3 || B.taken.includes(
 function bbDrop(id) { const B = bbSave(); B.taken = B.taken.filter(x => x !== id); delete B.prog[id]; store(); renderStation(); }
 const bbTargetsIn = sid => bbSave().taken.map(bbGet).filter(b => b && b.kind === 'hunt' && b.tgt.sys === sid).length + bbSave().taken.map(bbGet).filter(b => b && b.kind === 'cull' && b.sys === sid).length;
 setInterval(() => { const c = document.getElementById('bb-clock'); if (c) c.textContent = bbClock(); if (BB_LAST && bbWin() + ':' + bbWeek() !== BB_LAST) { bbSync(); if (G && G.phase === 'docked' && TAB === 'missions' && !$('#station').hidden) renderStation(); } }, 15000);
+
+/* ---------- 0.24.0: Lamplighters ----------
+   The Orrin have a guild for everything, and since the wardens started failing they have one for this: the
+   Lamplighters. A stalker carries a lamp sac, a Maw three: the light they hunt by is the same light the wardens drink.
+   Cut the sacs from the wrecks, carry them to a warden's pylon, and pour them in (G within 30 km, slow): every lamp
+   settles that warden by 5 and the Lamplighters pay ¢900. A Gate shard given to a warden does far more, once. */
+let WFLARE = -99;   // real time (s) of the last flare, so it survives a new sortie's clock
+const nowS = () => performance.now() / 1000;
+const wardenGroup = () => VOID_SCN.find(o => o.userData && o.userData.ward);
+function wardenNear() {
+  if (!G || G.phase !== 'play' || !SITE || SITE.id !== 'warden' || VOID_KIND(SITE.sys) !== 'rim') return null;
+  const g = wardenGroup(); return g && US && US.m.pos.distanceTo(g.position) < 320 ? SITE.sys : null;
+}
+const shardInHold = () => SAVE.hold.findIndex(i => i.kind === 'part' && isShard(i));
+function feedable() { const w = wardenNear(); if (!w) return null; if (lampsIn()) return { w, kind: 'lamp' }; if (shardInHold() >= 0) return { w, kind: 'shard' }; return null; }
+function feedStart() {
+  const f = feedable(); if (!f) return;
+  if (US.m.speed > 12) { say('helm', 'Too fast to hold station on the pylon. Slow down first.', 'warn'); return; }
+  if (f.kind === 'shard') {
+    if (!G.shardSure || G.t - G.shardSure > 6) { G.shardSure = G.t; say('xo', 'Captain, that is a Gate shard. Once it is in the warden we do not get it back. Press G again to give it.', 'warn'); return; }
+    feedShard(f.w); return;
+  }
+  if (VOID.ward[f.w] >= 99.5) { say('ops', 'The ' + SYSTEMS[f.w].name + ' warden is burning full. Keep the lamps for one that needs them.', 'warn'); return; }
+  G.feed = { w: f.w, t: 3 }; G.speedIdx = 0; US.m.wp = null; G.pursue = null;
+  say('ops', 'Lamp crews out. Pouring the light into the ' + SYSTEMS[f.w].name + ' warden.', 'ok');
+}
+function feedTick(dt) {
+  if (!G.feed) return; const w = wardenNear();
+  if (w !== G.feed.w || US.m.speed > 12) { say('ops', 'Lamp crews recalled: we moved off the pylon.', 'warn'); G.feed = null; return; }
+  G.feed.t -= dt; if (G.feed.t > 0) return;
+  const i = SAVE.hold.findIndex(x => x.kind === 'lamp');
+  if (i < 0 || VOID.ward[w] >= 99.5) { say('ops', (i < 0 ? 'That was the last of the lamps. ' : 'The warden is full. ') + 'The ' + SYSTEMS[w].name + ' warden stands at ' + Math.round(VOID.ward[w]) + '%.', 'ok'); G.feed = null; return; }
+  SAVE.hold.splice(i, 1); const v0 = VOID.ward[w]; wardHit(w, BAL.lampWard); WFLARE = nowS(); voidSave();
+  let c = G.claims.find(k => k.lamp && k.w === w); if (!c) G.claims.push(c = { lamp: true, w, n: 0 }); c.n++;
+  say('ops', 'The seams take it. ' + SYSTEMS[w].name + ' warden ' + Math.round(v0) + ' → ' + Math.round(VOID.ward[w]) + '%. The Lamplighters will pay ' + money(BAL.lampPay) + ' when we dock.', 'ok');
+  bbLit(w); G.feed.t = 3; AUD.sfx('strip');
+}
+function feedShard(w) {
+  const i = shardInHold(); if (i < 0) return;
+  SAVE.hold.splice(i, 1); const v0 = VOID.ward[w]; wardHit(w, BAL.shardWard); for (const x of WARDS) if (x !== w) wardHit(x, BAL.shardAll); WFLARE = nowS(); voidSave();
+  G.claims.push({ shardGift: true, w }); G.shake = 0.5;
+  say('ops', 'The shard goes into the seam and the pylon takes it whole. ' + SYSTEMS[w].name + ' warden ' + Math.round(v0) + ' → ' + Math.round(VOID.ward[w]) + '%.', 'ok');
+  say('sens', 'Every warden on the fence just flared, Captain. All eight. And at Elysian the Gate went dark for a moment, as if something had been taken from it.', 'warn');
+}
+function lampSettle(c, lines, rep) {
+  if (c.lamp) { lines.push(['Lamplighters: ' + c.n + ' lamp' + (c.n > 1 ? 's' : '') + ' poured into the ' + SYSTEMS[c.w].name + ' warden', c.n * BAL.lampPay]); return; }
+  if (c.shardGift) { lines.push(['A Gate shard given to the ' + SYSTEMS[c.w].name + ' warden. The Seraphine noticed.', 0]); rep.concord += BAL.shardRep; }
+}
+/* ---------- what you see: wardens that brighten as they mend, and the Gate that wakes as they fail ---------- */
+function glowSet(g, k) {
+  g.traverse(o => {
+    const M0 = o.material; if (!M0 || Array.isArray(M0)) return;
+    if (o.userData.e0 == null) { o.material = M0.clone(); const M = o.material; o.userData.e0 = M.emissive && M.emissive.getHex() && M.emissiveIntensity != null ? M.emissiveIntensity : -1; o.userData.o0 = M.opacity; }
+    const M = o.material; if (o.userData.e0 >= 0) M.emissiveIntensity = o.userData.e0 * k; else if (M.transparent) M.opacity = Math.min(1, o.userData.o0 * Math.min(1.6, k));
+  });
+}
+const cageWake = () => clamp(1 - cageAvg() / 100, 0, 1);
+function voidVis() {
+  if (!VOID_SCN.length || !G) return;
+  for (const g of VOID_SCN) {
+    const u = g.userData; if (!u) continue; let k = null;
+    if (u.ward) { const fl = clamp(1 - (nowS() - WFLARE) / 3, 0, 1); k = 0.12 + 1.0 * VOID.ward[u.ward] / 100 + 1.6 * fl; }
+    else if (u.gate) {
+      if (u.fallback && GLB['static:gate']) { const n = gateObj(); n.position.copy(g.position); n.rotation.copy(g.rotation); scene.remove(g); scene.add(n); VOID_SCN[VOID_SCN.indexOf(g)] = n; continue; }
+      const fl = clamp(1 - (nowS() - WFLARE) / 4, 0, 1); k = (0.25 + 1.7 * cageWake()) * (0.9 + 0.1 * Math.sin(G.t * 0.4)) * (1 - 0.8 * fl);
+    } else if (u.gateCore) { const fl = clamp(1 - (nowS() - WFLARE) / 4, 0, 1); u.sp = u.sp || g.material.opacity; g.material.opacity = u.sp * (0.25 + 1.2 * cageWake()) * (1 - 0.8 * fl); continue; }
+    if (k == null) continue; const key = Math.round(k * 40); if (key === u.last) continue; u.last = key; glowSet(g, k);
+  }
+}
+function gateObj() {
+  const src = GLB['static:gate'];
+  if (src) { const g = src.scene.clone(true); g.scale.setScalar(45); g.userData.gate = 1; return g; }
+  glbWant('static:gate');
+  const g = new T.Group(), ob = std(0x0d0b13, { roughness: 0.22, metalness: 0.85, emissive: 0x2a1a50, emissiveIntensity: 0.3 });
+  for (let k = 0; k < 12; k++) { const t = new T.Mesh(new T.TorusGeometry(132, 12, 8, 24, TAU / 12 - 0.05), ob); t.rotation.z = k * TAU / 12; g.add(t); }
+  const seam = new T.Mesh(new T.TorusGeometry(132, 2.5, 6, 96), glowMat(0xb49cff, 1.4)); g.add(seam);
+  const core = new T.Mesh(new T.CircleGeometry(36, 32), glowMat(0x8a6cff, 1.2)); g.add(core);
+  g.scale.setScalar(45); g.userData.gate = 1; g.userData.fallback = 1; return g;
+}
+function gateScene() {
+  const g = gateObj(); g.position.set(16000, -7000, -52000); g.rotation.set(0.32, -0.55, 0.12); scene.add(g); VOID_SCN.push(g);
+  const core = sprite(0xb49cff, 7000, 0.55); core.position.copy(g.position); core.userData.gateCore = 1; scene.add(core); VOID_SCN.push(core);
+  const k = 'elysian:gate'; if (VOID.said[k] && G.t - VOID.said[k] < 300) return; VOID.said[k] = G.t;
+  const w = Math.round(cageWake() * 100);
+  say('sens', 'The Elysian Gate, down in the dead star\'s well: a broken ring more than a thousand kilometres across. Its core is lit at ' + w + '%. The Myrr say it was dark for a thousand years, until the war came here.', w > 50 ? 'bad' : 'warn');
+}
+/* ---------- the board: Lamplighters' contracts, in the void slot every other pair of boards ---------- */
+const BB_LIGHT0 = bbWin(Date.UTC(2026, 11, 1));
+function bbLightC(id, r, pick, win) {
+  const w = pick(WARDS), n = 2 + Math.floor(r() * 3), type = pick(['sensors', 'damp', 'stealth', 'maser']), cond = 60 + Math.floor(r() * 26);
+  return { id, win, kind: 'light', band: 'III', col: '#c8b8ff', by: 'orrin', sys: w, n, mods: [], pay: 1200 * n, rep: 0,
+    item: { kind: 'part', type, tier: 1, cond, fac: 'void', text: 'A void-grown ' + VOID_PNAME[type].toLowerCase() + ' (4th tier) at ' + cond + '%' },
+    title: 'Lamplighters: ' + SYSTEMS[w].name, desc: 'The Orrin Lamplighters want ' + n + ' lamp sacs poured into the ' + SYSTEMS[w].name + ' warden. Stalkers carry one and Maws three: cut them from the wrecks, take them to the pylon and press G there, slow. The Lamplighters pay for every lamp as well.' };
+}
+function bbLit(w) {
+  const B = bbSave();
+  for (const id of B.taken) { const b = bbGet(id); if (b && b.kind === 'light' && b.sys === w && !B.done[id]) bbCount(b, id); }
+}
 
 /* ---------- friends' pictures, kept by the host between sessions ---------- */
 function intelNetOut() {
@@ -5839,9 +5939,9 @@ const LAYOUT_REMNANT = {
 const REM = { range: 2800, cd: 3, minE: 1.15, feedR: 3200, chance: 0.5, feed: 0.002, W: { kind: 'lance', dmg: 55, tier: 4, trip: 6 } };
 const ARCH_NAME = { jump: 'Gate shard', maser: 'Architect lance', sensors: 'Architect eye', damp: 'Stillness ring', hull: 'Architect lattice plate' };
 const isArch = p => !!p && p.fac === 'architect';
-const tierTxt = p => isArch(p) ? ARCH_NAME[p.type] || 'Architect part' : TIERS[p.tier] + ' tier';
+const tierTxt = p => isArch(p) ? ARCH_NAME[p.type] || 'Architect part' : p && p.fac === 'void' ? (VOID_PNAME[p.type] || 'Void-grown') + ' · ' + TIERS[p.tier] : TIERS[p.tier] + ' tier';
 // an Architect part is never used up to mend an ordinary one; an ordinary part can mend an Architect one
-const canMerge = (from, into) => !!into && from.type === into.type && from.tier === into.tier && !(isArch(from) && !isArch(into));
+const canMerge = (from, into) => !!into && from.type === into.type && from.tier === into.tier && !(isArch(from) && !isArch(into)) && !(isVoidP(from) && !isVoidP(into));
 
 /* ---- what Architect parts do on the Magpie ---- */
 {
@@ -5852,6 +5952,20 @@ const canMerge = (from, into) => !!into && from.type === into.type && from.tier 
   OUR.damp = (p = part('damp')) => { const d = d0(p); if (d && isArch(p)) { d.s *= 1.25; d.r += 500; } return d; };
 }
 /* How much of the damping field around her a ship's jump drive ignores: a Gate shard opens wormholes where ordinary drives cannot. */
+/* ---- 0.24.0: void-grown parts. What you cut from fauna wrecks is grown, not built, and some of it is better than anything built ---- */
+const VOID_PNAME = { maser: 'Glow-lance', msl: 'Barb sacs', sensors: 'Lamp-eye', drive: 'Fin muscle', jump: 'Void bladder', damp: 'Gravity frill', hull: 'Void hide', stealth: 'Lightless hide', hold: 'Brood sac' };
+const VOID_PNOTE = { maser: 'trips and burns a fifth harder', sensors: 'sees as well inside the cage as out of it', damp: 'grips 30% harder and reaches 60 km further', stealth: 'drinks sensor light: half as quiet again' };
+const isVoidP = p => !!p && p.fac === 'void';
+{
+  const m0 = OUR.maser, d0 = OUR.damp, st0 = OUR.stealth;
+  OUR.maser = (p = part('maser')) => { const m = m0(p); if (isVoidP(p)) { m.burn *= 1.2; m.trip *= 1.2; } return m; };
+  OUR.damp = (p = part('damp')) => { const d = d0(p); if (d && isVoidP(p)) { d.s *= 1.3; d.r += 600; } return d; };
+  OUR.stealth = (p = part('stealth')) => p && isVoidP(p) ? 1 - 0.15 * (p.tier + 1) * eff(p) : st0(p);
+}
+/* Stalkers and Maws carry lamp sacs: the bioluminescence the wardens drink. */
+const LAMPS = { destroyer: 1, capital: 3 };
+const lampsIn = () => SAVE.hold.filter(i => i.kind === 'lamp').length;
+Object.assign(BAL, { lampWard: 5, lampPay: 900, lampVal: 500, shardWard: 40, shardAll: 8, shardRep: 2000 });
 const fieldShrug = ship => ship && ship.isUs && ship.player ? withP(ship.player, () => { const p = part('jump'); return isArch(p) ? 0.65 : 0; }) : 0;
 
 /* ---- the structure itself ---- */
@@ -6679,13 +6793,14 @@ function stripCandidate() {
 function itemFor(s, id) {
   const t = s.tier || 0, special = id === 'HULL' || id === 'SKIN';
   const cond = Math.round(special ? (s.hullCond != null ? s.hullCond : clamp(s.struct / s.maxStruct * 100, 10, 100)) : s.mods[id].hp), type = partTypeFor(s, id);
-  if (type) return { kind: 'part', type, tier: t, cond, fac: s.fac, cls: s.cls, src: s.name, id, bays: SLOTS[type].bays, val: partVal(type, t, cond), name: s.fac === 'architect' ? ARCH_NAME[type] || 'Architect part' : FACTIONS[s.fac].name + ' ' + SLOTS[type].name.toLowerCase() };
+  if (type) return { kind: 'part', type, tier: t, cond, fac: s.fac, cls: s.cls, src: s.name, id, bays: SLOTS[type].bays, val: partVal(type, t, cond), name: s.fac === 'architect' ? ARCH_NAME[type] || 'Architect part' : s.fac === 'void' ? VOID_PNAME[type] || 'Void-grown ' + SLOTS[type].name.toLowerCase() : FACTIONS[s.fac].name + ' ' + SLOTS[type].name.toLowerCase() };
   return { kind: 'scrap', id, src: s.name, name: modName(s, id) + ', scrap', bays: BAYS[id] || 1, tier: t, cond, val: Math.round((BASE_VAL[id] || 500) * Math.pow(PW(t), 1.2) * 0.4 * valFactor(cond) / 10) * 10 };
 }
 function stripList(s) {
   const out = s.ids.filter(id => !s.mods[id].stripped && s.mods[id].hp > 0).map(id => itemFor(s, id));
   if (!s.hullStripped) out.push(itemFor(s, 'HULL')); if (s.Fa.quiet && !s.skinStripped) out.push(itemFor(s, 'SKIN'));
-  return out.sort((a, b) => (b.kind === 'part') - (a.kind === 'part') || b.val - a.val);
+  if (s.Fa.bloc === 'void') for (let i = s.lampsTaken || 0; i < (LAMPS[s.cls] || 0); i++) out.push({ kind: 'lamp', id: 'LAMP', name: 'Lamp sac', src: s.name, bays: 1, tier: 1, cond: 100, val: BAL.lampVal });
+  return out.sort((a, b) => (b.kind === 'lamp') - (a.kind === 'lamp') || (b.kind === 'part') - (a.kind === 'part') || b.val - a.val);   // lamps first: they are what the wardens want
 }
 function startStrip(s) {
   if (s.intelDb || s.agent || s.relay) intelCapture(s);
@@ -6700,8 +6815,8 @@ function stripTick(dt) {
   if (!left.length) { say('ops', 'The ' + s.name + ' is picked clean.', 'ok'); G.strip = null; return; }
   const it = left.find(i => i.bays <= free);
   if (!it) { say('ops', 'Hold full: ' + holdUsed() + ' of ' + OUR.bays() + ' bays. ' + left.length + ' parts left aboard her.', 'warn'); G.strip = null; if (G.salvQ) G.salvQ = []; return; }
-  SAVE.hold.push(it); if (it.id === 'HULL') s.hullStripped = true; else if (it.id === 'SKIN') s.skinStripped = true; else s.mods[it.id].stripped = true; G.strip.t = 1.6 + it.bays * 1.2; AUD.sfx('strip');
-  say('ops', 'Aboard: ' + (it.kind === 'part' ? TIERS[it.tier] + ' tier ' + it.name.toLowerCase() + ' at ' + it.cond + '%. A part we can fit.' : it.name.toLowerCase() + ', worth ' + money(it.val) + '.') + ' Hold ' + holdUsed() + ' of ' + OUR.bays() + '.', 'ok');
+  SAVE.hold.push(it); if (it.id === 'LAMP') s.lampsTaken = (s.lampsTaken || 0) + 1; else if (it.id === 'HULL') s.hullStripped = true; else if (it.id === 'SKIN') s.skinStripped = true; else s.mods[it.id].stripped = true; G.strip.t = 1.6 + it.bays * 1.2; AUD.sfx('strip');
+  say('ops', 'Aboard: ' + (it.kind === 'lamp' ? 'a lamp sac, still glowing. The wardens drink this light; the Orrin pay ' + money(it.val) + ' for it, the Lamplighters more.' : it.kind === 'part' ? TIERS[it.tier] + ' tier ' + it.name.toLowerCase() + ' at ' + it.cond + '%. A part we can fit.' : it.name.toLowerCase() + ', worth ' + money(it.val) + '.') + ' Hold ' + holdUsed() + ' of ' + OUR.bays() + '.', 'ok');
 }
 function lose(msg) {
   if (G.phase !== 'play' && G.phase !== 'jumping') return; G.phase = 'lost'; G.lostAt = G.t; G.lostMsg = msg;
@@ -6749,6 +6864,7 @@ function settle(towed) {
   shardSettle(lines); infamySettle(lines);
   for (const c of G.claims) {
     if (c.bb) { bbSettle(c, lines, rep, mult, o); continue; }
+    if (c.lamp || c.shardGift) { lampSettle(c, lines, rep); continue; }
     const def = CONTRACTS.find(k => k.id === c.id), pay = Math.round(payFor(def) * (c.how === 'captured' ? 1 : def.kill) * mult), other = def.by === 'concord' ? 'dominion' : 'concord';
     lines.push([BLOCS[def.by].short + ' bounty, ' + (c.how === 'captured' ? 'captured: ' : 'killed: ') + WORLD.find(w => w.uid === def.uid).name, pay]); if (def.wright && !SAVE.done[def.id]) lines.push(['Shipwright open: restyle any slot in ' + BLOCS[def.by].short + ' or human looks you have salvaged', 0]); SAVE.done[def.id] = (SAVE.done[def.id] || 0) + 1; SAVE.accepted = SAVE.accepted.filter(x => x !== def.id);
     rep[def.by] += repFor(def); rep[other] -= Math.round(repFor(def) / 2);
@@ -6756,7 +6872,8 @@ function settle(towed) {
   for (const s of G.standing) lines.push(['Orrin standing bounty, ' + (s.how === 'captured' ? 'captured: ' : 'killed: ') + s.name, Math.round(s.pay * mult)]);
   if (SAVE.hold.length) {
     if (towed && !buffs.seal) lines.push(['Hold lost with the ship: ' + SAVE.hold.length + ' items', 0]);
-    else { const scrap = SAVE.hold.filter(i => i.kind !== 'part'), parts = SAVE.hold.filter(i => i.kind === 'part');
+    else { const scrap = SAVE.hold.filter(i => i.kind !== 'part' && i.kind !== 'lamp'), parts = SAVE.hold.filter(i => i.kind === 'part'), lampsH = SAVE.hold.filter(i => i.kind === 'lamp');
+      if (lampsH.length) lines.push(['Lamp sacs sold to the Orrin: ' + lampsH.length, lampsH.length * BAL.lampVal]);
       if (scrap.length) lines.push(['Scrap sold: ' + scrap.length + ' pieces', Math.round(scrap.reduce((a, i) => a + i.val, 0) * 0.5)]);
       for (const p2 of parts) { SAVE.stores.push({ type: p2.type, tier: p2.tier, cond: p2.cond, fac: p2.fac, cls: p2.cls }); o.parts.push(p2); }
       if (towed) lines.push(['Concord sanctuary seal: your hold came home with you', 0]); }
@@ -6859,7 +6976,7 @@ function playerTick(dt) {
   G.pingCd = Math.max(0, G.pingCd - dt);
   if (G.emis === 'normal') { US.sweepT -= dt; if (US.sweepT <= 0) { US.sweepT = OUR.sweep() * (fn(US, 'SENSORS') ? 1 : 1.6); if (NPCS.some(s => isLive(s) && !s.CL.static) || rand() < 0.5) emitPulse(US, false); } }
   G.passiveT -= dt; if (G.passiveT <= 0) { G.passiveT = 1.5; passiveTick(); }
-  lockTheirs(); gunnery(dt); jumpTick(dt); stripTick(dt);
+  lockTheirs(); gunnery(dt); jumpTick(dt); stripTick(dt); feedTick(dt);
 }
 /* ---------- fleet jumps: a jump to another place takes every ship in the field. Each captain's drive spools on its own;
    when all are ready (or after twelve seconds), the fleet goes, and anyone not ready is dragged along at extra risk. ---------- */
@@ -6966,7 +7083,7 @@ function renderStation() {
       const same = canMerge(x, p), twin = SAVE.stores.some((y, j) => j !== i && canMerge(x, y));
       return '<li><span><b>' + esc(tierTxt(x)) + '</b> · ' + esc(partFrom(x)) + ' · ' + Math.round(x.cond) + '%<br><small>' + esc(slotStats(k, x)) + '</small></span>' + compareHtml(k, x, p)
         + '<button class="btn" type="button" data-fit="' + i + '">Fit</button>'
-        + (same ? '<button class="btn" type="button" data-merge="' + i + '" title="Add its condition to the fitted part">Combine into fitted (' + Math.min(100, Math.round(p.cond + x.cond)) + '%)</button>' : p ? '<span class="hint">' + (isArch(x) && !isArch(p) ? 'Architect work: it will not be used up mending an ordinary part' : 'Different tier from the fitted part: will not combine') + '</span>' : '')
+        + (same ? '<button class="btn" type="button" data-merge="' + i + '" title="Add its condition to the fitted part">Combine into fitted (' + Math.min(100, Math.round(p.cond + x.cond)) + '%)</button>' : p ? '<span class="hint">' + (isArch(x) && !isArch(p) ? 'Architect work: it will not be used up mending an ordinary part' : isVoidP(x) && !isVoidP(p) ? 'Void-grown: it will not be used up mending an ordinary part' : 'Different tier from the fitted part: will not combine') + '</span>' : '')
         + (twin ? '<button class="btn" type="button" data-twin="' + i + '">Combine with its twin</button>' : '')
         + '<button class="btn quiet" type="button" data-sell="' + i + '">Sell ' + money(partVal(x.type, x.tier, x.cond) * 0.5) + '</button></li>';
     }).join('') + '</ul>';
@@ -7469,7 +7586,7 @@ function callShot(id) {
 }
 function faceTarget() { const s = NPCS.find(n => n.uid === G.tgt); const p = s ? (s.CL.static ? s.m.pos : trOf(s).est) : STATION ? STATION.port : null; if (!p) return; _t.subVectors(p, US.m.pos); CAM.yaw = Math.atan2(-_t.x, -_t.z); CAM.pitch = 0.22; }
 function togglePause() { if (PLAYERS.length > 1 || NET.mode !== 'solo') { if (G) say('xo', 'No pausing with other captains aboard.'); return; } if (G.phase !== 'docked') PAUSED = !PAUSED; }
-function gAction() { if (!inPlay()) return; if (dockable()) { startDock(); return; } if (G.strip) { G.strip = null; say('ops', 'Cutting crews recalled.'); return; } const s = stripCandidate(); if (s) startStrip(s); }
+function gAction() { if (!inPlay()) return; if (dockable()) { startDock(); return; } if (G.feed) { G.feed = null; say('ops', 'Lamp crews recalled.'); return; } if (!G.strip && !stripCandidate() && feedable()) { feedStart(); return; } if (G.strip) { G.strip = null; say('ops', 'Cutting crews recalled.'); return; } const s = stripCandidate(); if (s) startStrip(s); }
 function toggleGlow() { if (POST) POST.set(!POST.on); else if (G) say('eng', 'Glow needs a graphics card that can render to floating-point buffers.', 'warn'); }
 function toggleSound() { SAVE.sound = !SAVE.sound; store(); AUD.init(); AUD.set(SAVE.sound); $('#b-sound').setAttribute('aria-pressed', String(SAVE.sound)); }
 AUD.set(SAVE.sound !== false); $('#b-sound').setAttribute('aria-pressed', String(SAVE.sound !== false));
@@ -7606,6 +7723,8 @@ function hudTick() {
     setT($('#jb-dest'), '→ ' + J.label); setT($('#jb-risk'), f >= 1 ? 'Field ' + f.toFixed(2) + ': blocked' : J.state === 'spooling' ? 'Jump now: ' + pct(tearRisk(f, ourJumpHp(), J.spool / 100)) + ' tear risk' : f > 0.02 ? 'Field ' + f.toFixed(2) : ''); $('#b-jnow').disabled = J.state !== 'spooling' || f >= 1; }
   const pr = $('#prompt'), sc = !G.strip && stripCandidate();
   if (dockable()) { pr.hidden = false; pr.className = 'prompt'; setH(pr, 'Auto dock<kbd>G</kbd>'); }
+  else if (G.feed) { pr.hidden = false; pr.className = 'prompt warn'; setH(pr, 'Pouring lamps into the warden · ' + lampsIn() + ' left · stop<kbd>G</kbd>'); }
+  else if (!G.strip && !sc && feedable()) { const f = feedable(), n = lampsIn(); pr.hidden = false; pr.className = 'prompt' + (US.m.speed < 12 ? '' : ' warn'); setH(pr, (US.m.speed < 12 ? '' : 'Slow down, then: ') + (f.kind === 'lamp' ? 'Pour ' + n + ' lamp' + (n > 1 ? 's' : '') + ' into the warden' : 'Give the Gate shard to the warden') + '<kbd>G</kbd>'); }
   else if (G.strip) { pr.hidden = false; pr.className = 'prompt warn'; setH(pr, 'Stripping ' + esc((NPCS.find(n => n.uid === G.strip.uid) || {}).name || '') + ' · stop<kbd>G</kbd>'); }
   else if (sc && US.m.speed < 12) { pr.hidden = false; pr.className = 'prompt'; setH(pr, 'Strip salvage: ' + esc(sc.name) + '<kbd>G</kbd>'); }
   else if (sc) { pr.hidden = false; pr.className = 'prompt warn'; setH(pr, 'Slow down to strip ' + esc(sc.name)); }
@@ -7966,7 +8085,7 @@ function visuals(real) {
     const fz = FIELD_SRC.find(z => z.src === s); mk.field.visible = ph && !!fz && known(s); if (mk.field.visible) { mk.field.position.copy(s.CL.static ? s.m.pos : M.g.position); mk.field.scale.setScalar(fz.r); mk.field.material.opacity = fz.r > 2000 ? 0.03 : 0.07; mk.field.rotation.y += real * 0.05; }
   }
   const D = OUR.damp(); ourField.visible = G.phase === 'play' && G.dampOn && !!D; if (ourField.visible) { ourField.position.copy(US.m.pos); ourField.scale.setScalar(D.r); ourField.rotation.y += real * 0.08; }
-  dockRing.visible = !!STATION && G.phase === 'play'; if (dockRing.visible) { dockRing.position.copy(STATION.port); dockRing.scale.setScalar(75); dockRing.material.opacity = dockable() ? 0.8 : 0.35; }
+  voidVis(); dockRing.visible = !!STATION && G.phase === 'play'; if (dockRing.visible) { dockRing.position.copy(STATION.port); dockRing.scale.setScalar(75); dockRing.material.opacity = dockable() ? 0.8 : 0.35; }
   const ek = expoKind(G.expo); expoRing.material.color.set(COL[ek]); expoRing.position.copy(US.m.pos); expoRing.scale.setScalar(26);
   expoRing.material.opacity = G.phase === 'play' && G.expoWho ? 0.35 + G.expo * 0.5 : 0;
   const ny = navY(); navGrid.position.set(US.m.pos.x, ny, US.m.pos.z); navGrid.visible = G.phase === 'play';
@@ -8010,7 +8129,7 @@ function netSend(o) { if (NET.ws && NET.ws.readyState === 1) NET.ws.send(JSON.st
 function netTo(p, o) { o.to = p.id; netSend(o); }
 function netCmd(c, a) { netSend({ t: 'cmd', c, a: ser(a) }); return true; }
 const packSave = () => ({ name: LOCAL.name, followKm: SAVE.followKm || 0, shardHeat: SAVE.shardHeat || 0, infamy: SAVE.infamy || 0, fit: SAVE.fit, tmog: SAVE.tmog, accepted: SAVE.accepted, standing: SAVE.standing, peak: SAVE.peak, buffs: SAVE.buffs, done: SAVE.done, bb: SAVE.bb });
-const VALK_VERSION = '0.23.0';
+const VALK_VERSION = '0.24.0';
 const NET_CID = (() => { try { let c = localStorage.getItem('valk-cid'); if (!c) { c = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('valk-cid', c); } return c; } catch (_) { return 'c' + Math.random().toString(36).slice(2, 12); } })();
 const NET_GRACE = () => (window.VALK_GRACE || 90);   // seconds the host holds a dropped captain's ship
 function netConnect() {
@@ -8140,7 +8259,7 @@ function clientLoadSite(st) {
   SITE = { sys: st[0], id: st[1], def: site, pos: V(st[2][0], st[2][1], st[2][2]), name: site ? site.name : 'Open space, ' + SYSTEMS[st[0]].name };
   setSky(st[0]); placeSky(); buildField(site && site.field, [{ p: V(), r: 160 }]);
   if (site && site.kind === 'station') { STATION = makeModel('orrin', 'station'); STATION.g.scale.setScalar(3); STATION.port = V(0, 0, 54); scene.add(STATION.g); SOLIDS.push({ pos: V(), r: 100, dock: true }); }
-  AUD.ambient(st[0]);
+  AUD.ambient(st[0]); voidScene(st[0], st[1]);   // friends see the wardens and the Gate too
 }
 function setNet(x, a) {
   const m = x.m; if (!x.netPos) { x.netPos = V(); m.pos.set(a[0][0], a[0][1], a[0][2]); }
@@ -8250,6 +8369,7 @@ WORLD = ROSTER.map(r => makeShip(r));
 warBoot(); bbSync(true);
 window.__spy = { PROJ, projStart, projApply, projPlan, leakSpawn, LEAKS, intelAct, spyTapTick, brokerLot, brokerSell, commission, commissionOpts, OFFLINE_P, intelPark, stageLive, agRetire, provoke };
 window.__intel = { VOID, WARDS, DEEP, vbStart, vbPick, vbEnd, cageAvg, voidAmbient, voidKill, cageHtml, voidScene, get VOID_SCN() { return VOID_SCN; }, BAL, get WIREH() { return WIREH; }, wireOn, wireBuy, orrinFleet, playerTrust, RELAYS, AGENTS, IH, GC, ihOf, myIH, knowOf, intelStep, intelFF, agDie, relayKilled, stageTick, intelClass, intelSave, intelBoot, cmdKnows, get STAGE() { return STAGE; }, set STAGE(v) { STAGE = v; }, intelPlayer, intelDocked, ihObserve, ihSee, ihXfer, INT, relayUp, agRoute };
+window.__lamp = { feedable, feedStart, feedTick, feedShard, lampsIn, wardenNear, voidVis, gateScene, cageWake, bbLightC, BB_LIGHT0, VOID_PNAME, isVoidP, get WFLARE() { return WFLARE; }, stripList, startStrip, stripTick, get gAction() { return gAction; }, OUR, ourQ, part, glbWant, get GLB() { return GLB; }, bbLit, voidShip, addNpc };
 window.__board = { bbMake, bbElite, bbGet, bbNow, bbWin, bbWeek, bbSync, bbTake, bbDrop, bbClaim, bbTapped, bbSettle, bbSave, takenN, bbBoardHtml, BB_PERIOD, BB_MODS, settle, claim, CONTRACTS, FACTIONS };
 window.__war = { WAR, warResult, warCatchUp, warPick, warFronts, garBuild, SYS_IDS, NEAR, FPS, fpStart, fpEnd, drawGalaxy, warPack, warApply, sysBloc, warSave, WAR_START, GAR };
 LOCAL = makePlayer(0, (() => { try { return localStorage.getItem('valk-name'); } catch (_) { return null; } })() || 'Captain ' + (100 + Math.floor(rand() * 900)), SAVE, true); setCtx(LOCAL);

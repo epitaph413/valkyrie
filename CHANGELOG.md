@@ -2,6 +2,28 @@
 
 What changed in each version of Valkyrie, newest first. Dates are Brisbane time.
 
+## 0.24.0 (2026-11-30): Lamplighters
+
+- **Void-grown parts.** What you strip from fauna wrecks is grown, not built, and comes off under its own name. Four of them beat anything built of the same tier:
+  - **Lamp-eye** (sensors): sees as well inside the cage as out of it. Every other sensor works at 70% in the deep void.
+  - **Glow-lance** (maser): trips and burns a fifth harder.
+  - **Gravity frill** (damping projector, from stalkers and Maws): grips 30% harder and reaches 60 km further.
+  - **Lightless hide** (stealth skin): half as quiet again.
+
+  The rest (fin muscle, void bladder, barb sacs, void hide, brood sac) work like ordinary 4th-tier parts. A void-grown part can be mended with an ordinary one of the same type and tier, but is never used up mending one. Nobody can fly a fauna's nerve-knot: it sells as scrap.
+- **Lamp sacs.** A stalker carries one and a Maw three: the light they hunt by is the same light the wardens drink. Lamps are stripped first. Unused, the Orrin buy them for ¢500 each.
+- **Relight the cage.** Take lamps to a warden's pylon. Where you arrive in its exclusion zone, it can be anywhere from 30 to 190 km away. Within 30 km of it, slow down and press **G**:
+  - every lamp settles that warden by 5%;
+  - the Orrin **Lamplighters** pay ¢900 a lamp when you dock.
+
+  A stronger cage means fewer breaches, for everyone.
+- **Give a Gate shard to a warden** (G twice, since there is no getting it back): that warden +40%, every other warden +8%, and +2,000 Concord standing, because the Seraphine notice.
+- **The Elysian Gate** now hangs in the sky at Elysian: a broken ring of twelve obsidian arcs more than a thousand kilometres across, with an iris of eight blades round a core of violet light. It is a new Blender model, `models/static_gate.glb`. It wakes as the cage weakens: the weaker the wardens, the brighter its core.
+- **Wardens show their strength:** a warden's pylon glows brighter as it mends and flares when you feed it.
+- **Friends in a hosted game** now see the wardens and the Gate too. Before, only the host did.
+- **Lamplighters' contracts** on the Tarsis board. In the void slot, every other pair of boards: pour 2–4 lamps into a named warden. The reward is a void-grown lamp-eye, gravity frill, lightless hide or glow-lance, on top of ¢1,200 a lamp.
+- **Multiplayer:** protocol 13, so everyone needs 0.24.0.
+
 ## 0.23.0 (2026-11-27): The Tarsis board
 
 - **The mission board rotates.** Every two hours of real time the Orrin post a fresh board at Tarsis, with a countdown to the next one. Every captain sees the same board, so friends in a hosted game can hunt the same target.
