@@ -2,6 +2,32 @@
 
 What changed in each version of Valkyrie, newest first. Dates are Brisbane time.
 
+## 0.25.0 (2026-11-30): A bigger war
+
+- **150 systems**, up from 72. All the old systems keep their places, so saved wars carry over.
+  - **The Crown** (north): the Reach front runs on past Elysian. Seraphine and Myrr worlds face Vorrakai war-houses and the Vashkar forge at Crownforge across two lanes. The Free Companies' Polestar sits at the top of the map.
+  - **The heartlands:** the Dominion's yards and foundries in the east (Hammerfall, Forgeheart, Crucible, Yard's End), and the Concord's quiet worlds in the west (Reefheart, Tallyhall, Ledger, Seedvault).
+  - **The Far Shore** (south): Pell and Dustborn have gone round the Old Void the long way and met again beyond it, at Brinkfall, Shorelight, Ash Gate and Sundown. Lastshore (Outer Collective) is at the bottom of the map.
+  - New free worlds: Polestar, The Crossing, Farport, Halcyon, Galehaven and Lastshore. 136 relays now.
+- **Jump lanes.** 274 lanes link the systems, and fleets only travel along them.
+  - The war can reach a system only down a lane. It can pass through a free port or Elysian on the way, but never through the Old Void.
+  - The map draws every lane; front lanes burn.
+  - Your own drive jumps anywhere in its range as before, and now also **down any lane from where you are, however long**. Every system can be reached from Tarsis on a starter drive.
+- **Gateways** (dotted rings on the map): 16 systems that hold the lanes behind them. They are fortified: their holds recover to 75% instead of 60%, and they defend better. Attackers want them more. When one falls, the news says the way is open.
+- **Strategic assets** (Y, F and D badges on the map). Each power starts with 6 shipyards, 5 foundries and 10 supply depots, none of them in a capital, so all of them can change hands.
+  - **Shipyards** build capital ships and holding fleets. Each one lost: second capital ships 5% less likely, holding fleets rebuilt 10% slower. Each one gained: the reverse.
+  - **Foundries** arm the fleets. Each one lost: holds recover 12% slower, and battles fought while you are away go a little worse.
+  - **Depots** supply attacks. An attack needs one of its side's depots, or a capital, within two lanes of the target. Supplied attacks come more often and bring a second capital ship more often. Unsupplied ones are rarer and likelier to fail.
+  - Take a system and what is in it changes hands with it; the news says so.
+- **The War tab** has a Strategic assets box: who holds how many, and what the losses are costing each side. Pick a system to see its lanes, its asset and whether it is a gateway.
+- **Intelligence:** relays and network ships keep more reports, so they still have room for fleet and patrol reports on a map twice the size. The intelligence save is bigger too, about 2.3 MB.
+- **Bigger maps:** the galaxy pane in the jump plot and the War tab map are larger. Relays and network ships show once you zoom in, so the whole galaxy stays readable.
+- **War balance for the bigger map:** a defeat now costs 50–80 hold (was 45–75), and a won defence adds 12 (was 15). Measured over a 12-hour run:
+  - a battle every ~13 minutes, and defenders win about two in three;
+  - a system changes hands every 35–40 minutes, in all four theatres: the Crown, the Elysian Front, the Ashen Frontier and the Far Shore;
+  - breaches and the cage are unchanged (one every ~19 minutes).
+- **Multiplayer:** protocol 14, so everyone needs 0.25.0.
+
 ## 0.24.0 (2026-11-30): Lamplighters
 
 - **Void-grown parts.** What you strip from fauna wrecks is grown, not built, and comes off under its own name. Four of them beat anything built of the same tier:
