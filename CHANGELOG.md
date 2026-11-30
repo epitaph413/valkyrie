@@ -2,6 +2,16 @@
 
 What changed in each version of Valkyrie, newest first. Dates are Brisbane time.
 
+## 0.25.1 (2026-11-30): Main menu and Shipyard
+
+- **The Shipyard is on the main menu** of the app (Host a game, Join a game, Play solo, Shipyard). It shows every ship and station in the war in 3D: each one's design, its numbers in the game, the systems you can target, and true-scale line-ups by race or by class. The models are the game's own. **Main menu** (or F10, or Esc) takes you back.
+- **A Main menu button in the game:** in Orders (Help), and at the station under Report a problem.
+  - Leaving mid-sortie asks first, because what you have aboard isn't banked until you dock.
+  - Hosts are asked first too, as before, because leaving ends the game for everyone.
+  - F10 still works.
+- The Shipyard is also still a program of its own (`Shipyard\Valkyrie Shipyard.exe`), and it's on the website.
+- **Multiplayer:** protocol 14, unchanged, but the app checks versions, so everyone should update to 0.25.1 together.
+
 ## 0.25.0 (2026-11-30): A bigger war
 
 - **150 systems**, up from 72. All the old systems keep their places, so saved wars carry over.

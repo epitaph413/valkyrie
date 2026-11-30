@@ -21,6 +21,7 @@ button{font:inherit;color:inherit}
 .brand .eb{font:500 11px/1 var(--mono);letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
 .brand h1{margin:6px 0 0;font:700 30px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
 .brand .ver{margin-top:6px;font:500 11px/1 var(--mono);color:var(--faint)}
+.brand .back{margin-top:12px;width:100%}
 .find{margin:12px 18px 6px;display:flex}
 .find input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--line2);color:var(--ink);font:13px var(--mono);padding:7px 9px;outline:none}
 .find input:focus{border-color:var(--amber)}
@@ -89,7 +90,7 @@ kbd{font:500 10px/1 var(--mono);color:var(--faint);border:1px solid var(--line2)
 <body>
 <div class="app">
   <aside class="cat">
-    <div class="brand"><div class="eb">Project Valkyrie</div><h1>Shipyard</h1><div class="ver" id="ver"></div></div>
+    <div class="brand"><div class="eb">Project Valkyrie</div><h1>Shipyard</h1><div class="ver" id="ver"></div><button class="btn back" id="back" type="button" hidden>Main menu <kbd>F10</kbd></button></div>
     <div class="find"><input id="q" type="search" placeholder="Find a ship, race or class" aria-label="Find a ship, race or class" autocomplete="off"></div>
     <div class="list" id="list"></div>
     <div class="mode">
@@ -399,6 +400,8 @@ function loop(now) {
 }
 requestAnimationFrame(loop);
 OPEN = 'seraphine'; renderList(); setModeBtns(); show(byId('seraphine:capital'));
+// inside the game app: a way back to the main menu (F10 works too)
+if (window.valkApp && valkApp.menu) { const b = $('#back'); b.hidden = false; b.addEventListener('click', () => valkApp.menu()); addEventListener('keydown', e => { if (e.key === 'Escape' && !e.target.closest('input')) valkApp.menu(); }); }
 window.__yard = { show, lineup, tool, byId, ENTRIES, get ITEMS() { return ITEMS; }, get CUR() { return CUR; } };
 </script>
 </body>
