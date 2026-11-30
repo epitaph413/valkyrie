@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valkyrie Shipyard</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* The Shipyard: every model in Valkyrie, in a hangar you can walk round. Same glass-and-amber look as the game's station. */
+:root{color-scheme:dark;--bg:#050403;--glass:rgba(18,12,7,.86);--glass2:rgba(28,19,11,.92);--ink:#ffe8cc;--dim:#c9a985;--faint:#8a6d52;--line:rgba(255,170,80,.18);--line2:rgba(255,170,80,.32);--amber:#ff9b2f;--amber2:#ffc36b;--cyan:#5fd6ff;--bad:#ff5a46;
+  --display:'Rajdhani','Bahnschrift','Arial Narrow',sans-serif;--mono:'IBM Plex Mono',Consolas,monospace;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+*{scrollbar-width:thin;scrollbar-color:rgba(255,155,47,.35) transparent}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,155,47,.3)}::-webkit-scrollbar-track{background:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--body);overflow:hidden}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr) 380px;height:100%}
+/* catalogue */
+.cat{background:var(--glass);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.brand{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
+.brand .eb{font:500 11px/1 var(--mono);letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.brand h1{margin:6px 0 0;font:700 30px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+.brand .ver{margin-top:6px;font:500 11px/1 var(--mono);color:var(--faint)}
+.find{margin:12px 18px 6px;display:flex}
+.find input{flex:1;background:rgba(0,0,0,.35);border:1px solid var(--line2);color:var(--ink);font:13px var(--mono);padding:7px 9px;outline:none}
+.find input:focus{border-color:var(--amber)}
+.list{flex:1;overflow:auto;padding:4px 10px 18px}
+.grp{margin-top:12px}
+.grp > h2{margin:0 8px 6px;font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.race{margin:0 0 4px;border:1px solid transparent}
+.race > button{display:flex;width:100%;align-items:center;gap:9px;padding:7px 8px;background:none;border:0;cursor:pointer;text-align:left}
+.race > button:hover{background:rgba(255,155,47,.07)}
+.race .sw{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 8px currentColor;background:currentColor}
+.race .nm{font:600 17px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;flex:1}
+.race .tr{font:500 10px/1 var(--mono);color:var(--faint);letter-spacing:.08em;text-transform:uppercase}
+.race.open{border-color:var(--line);background:rgba(255,155,47,.04)}
+.cls{display:flex;flex-wrap:wrap;gap:4px;padding:2px 8px 9px 27px}
+.cls button{background:rgba(0,0,0,.3);border:1px solid var(--line2);padding:4px 8px;font:500 11px/1.2 var(--mono);letter-spacing:.04em;cursor:pointer;color:var(--dim)}
+.cls button:hover{color:var(--ink);border-color:var(--amber)}
+.cls button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1a0e04}
+.mode{padding:6px 18px 14px;border-top:1px solid var(--line);display:grid;gap:6px}
+.mode .lbl{font:500 10px/1 var(--mono);letter-spacing:.16em;color:var(--faint);text-transform:uppercase;margin-top:8px}
+.btn{background:rgba(0,0,0,.35);border:1px solid var(--line2);padding:7px 10px;font:600 13px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--amber2);text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn:hover{border-color:var(--amber);color:var(--ink)}
+.btn[aria-pressed="true"]{background:rgba(255,155,47,.18);border-color:var(--amber);color:var(--ink)}
+kbd{font:500 10px/1 var(--mono);color:var(--faint);border:1px solid var(--line2);padding:2px 4px;border-radius:2px}
+/* stage */
+.stage{position:relative;min-width:0;overflow:hidden;background:#020203}
+#cv{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#cv.drag{cursor:grabbing}
+.hud{position:absolute;left:22px;top:18px;right:22px;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.hud h2{margin:0;font:700 clamp(30px,3.6vw,52px)/.95 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-shadow:0 2px 24px #000}
+.hud .sub{margin-top:8px;font:500 12px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber2)}
+.hud .scale{font:500 12px/1.4 var(--mono);color:var(--dim);text-align:right;text-shadow:0 1px 10px #000}
+.tools{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;flex-wrap:wrap;justify-content:center;background:var(--glass);border:1px solid var(--line);padding:5px;max-width:calc(100% - 40px)}
+.tools .btn{padding:6px 8px;font-size:12px}@media (max-width:1400px){.tools kbd{display:none}}
+.tip{position:absolute;pointer-events:none;background:var(--glass2);border:1px solid var(--line2);padding:7px 9px;max-width:300px;font:12px/1.4 var(--body);transform:translate(14px,14px)}
+.tip b{display:block;font:600 14px/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--amber2);margin-bottom:3px}
+.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber2);text-align:center}
+.load i{display:block;width:180px;height:2px;margin:10px auto 0;background:linear-gradient(90deg,var(--amber),transparent);animation:ld 1s linear infinite;background-size:200% 100%}
+@keyframes ld{from{background-position:200% 0}to{background-position:0 0}}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tags span{position:absolute;transform:translate(-50%,-120%);font:600 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(5,4,3,.75);border:1px solid var(--line2);padding:3px 6px;white-space:nowrap}
+/* spec sheet */
+.spec{background:var(--glass);border-left:1px solid var(--line);overflow:auto;padding:20px 20px 30px;display:flex;flex-direction:column;gap:18px}
+.spec .eb{font:500 11px/1 var(--mono);letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.spec h3{margin:6px 0 0;font:700 26px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.spec h4{margin:0 0 8px;font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.spec p{margin:0;color:var(--dim)}
+.grid{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font:13px/1.3 var(--mono)}
+.grid dt{color:var(--faint);text-transform:uppercase;font-size:11px;letter-spacing:.08em;padding-top:2px}
+.grid dd{margin:0;color:var(--ink)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:92px 1fr 54px;gap:8px;align-items:center;font:12px var(--mono)}
+.bar span:first-child{color:var(--faint);text-transform:uppercase;font-size:11px;letter-spacing:.06em}
+.bar .tr{height:6px;background:rgba(255,155,47,.12);position:relative}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--amber),var(--amber2))}
+.bar span:last-child{text-align:right;color:var(--ink)}
+.sys{display:grid;gap:4px}
+.sys button{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;text-align:left;background:rgba(0,0,0,.25);border:1px solid var(--line);padding:6px 8px;cursor:pointer;font:12px var(--mono)}
+.sys button:hover,.sys button.on{border-color:var(--amber)}
+.sys button i{width:10px;height:10px;border-radius:2px}
+.sys button small{color:var(--faint)}
+.note{border-left:2px solid var(--amber);padding:2px 0 2px 10px}
+.foot{font:11px/1.5 var(--mono);color:var(--faint)}
+@media (max-width:1100px){.app{grid-template-columns:240px minmax(0,1fr)}.spec{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="cat">
+    <div class="brand"><div class="eb">Project Valkyrie</div><h1>Shipyard</h1><div class="ver" id="ver"></div></div>
+    <div class="find"><input id="q" type="search" placeholder="Find a ship, race or class" aria-label="Find a ship, race or class" autocomplete="off"></div>
+    <div class="list" id="list"></div>
+    <div class="mode">
+      <div class="lbl">Line up, at true scale</div>
+      <button class="btn" id="m-race" type="button">This race, every class <kbd>U</kbd></button>
+      <button class="btn" id="m-cls" type="button">This class, every race <kbd>I</kbd></button>
+    </div>
+  </aside>
+  <main class="stage">
+    <canvas id="cv" aria-label="The model. Drag to turn it, scroll to zoom, right-drag to pan. Point at a part to see what it is."></canvas>
+    <div class="tags" id="tags"></div>
+    <div class="hud"><div><h2 id="hName">Shipyard</h2><div class="sub" id="hSub"></div></div><div class="scale" id="hScale"></div></div>
+    <div class="load" id="load" hidden>Loading model<i></i></div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="tools" role="toolbar" aria-label="View">
+      <button class="btn" type="button" data-t="spin" aria-pressed="true">Turntable <kbd>T</kbd></button>
+      <button class="btn" type="button" data-t="sys" aria-pressed="false">Systems <kbd>S</kbd></button>
+      <button class="btn" type="button" data-t="lights" aria-pressed="true">Lights <kbd>L</kbd></button>
+      <button class="btn" type="button" data-t="wire" aria-pressed="false">Wireframe <kbd>W</kbd></button>
+      <button class="btn" type="button" data-t="space" aria-pressed="false">Deep space <kbd>B</kbd></button>
+      <button class="btn" type="button" data-t="reset">Reset view <kbd>R</kbd></button>
+      <button class="btn" type="button" data-t="shot">Save picture <kbd>P</kbd></button>
+    </div>
+  </main>
+  <aside class="spec" id="spec" aria-live="polite"></aside>
+</div>
+<script>window.YARD_MODELS = '../play/models/';</script>
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="data.js"></script>
+<script>
+'use strict';
+const T = THREE, $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+const VER = '0.25.0'; $('#ver').textContent = 'Models from Valkyrie ' + VER;
+const CONCORD = ['seraphine', 'myrr', 'ilk', 'tessari', 'pell'], DOMINION = ['vorrakai', 'vashkar', 'grael', 'krell', 'dustborn'];
+const CLS_ORDER = ['craft', 'picket', 'frigate', 'destroyer', 'carrier', 'capital'];
+const VOID_NAMES = { picket: 'Mote', destroyer: 'Stalker', capital: 'Maw', craft: 'Brood' };
+const DM = t => Math.pow(1.8, 0.8 * t);
+const SYS = {
+  BRIDGE: ['Bridge', '#ffd23f', 'The crew. Called shots here make a ship strike sooner. Strip it, and you can fly her hull.'],
+  SENSORS: ['Sensors', '#5fd6ff', 'How far and how clearly she sees. Blind her and she fights on old light.'],
+  WPN: ['Gun battery', '#ff5a46', 'Masers or railguns. Each battery is its own target.'],
+  MSL: ['Missile racks', '#ff9b2f', 'Salvoes of missiles: spores, seeds, barbs or warheads, by race.'],
+  PD: ['Point defence', '#ff8ad0', 'Shoots down missiles and strike craft.'],
+  REACTOR: ['Reactor', '#7fe0a8', 'Power for everything. Lose it and she goes dark.'],
+  BUS_F: ['Forward power bus', '#e8d07a', 'Feeds the guns and sensors.'],
+  BUS_A: ['Aft power bus', '#c8b060', 'Feeds the drive and the jump drive.'],
+  JUMP: ['Jump drive', '#c58cff', 'Kill it and she cannot run.'],
+  DRIVE: ['Drive', '#62a8ff', 'Speed and turn.'],
+  DAMP: ['Damping projector', '#9a7cff', 'A field that holds ships in place so they cannot jump out.'],
+  HANGAR: ['Hangar', '#62cdbb', 'Launches and recovers strike craft.'],
+};
+const sysKey = id => id.replace(/\d+$/, '');
+/* ---------- the catalogue ---------- */
+const ENTRIES = [];
+for (const r of CONCORD.concat(DOMINION)) for (const c of CLS_ORDER) if (c !== 'capital' || r === 'seraphine' || r === 'vorrakai') ENTRIES.push({ id: r + ':' + c, file: r + '_' + c + '.glb', race: r, cls: c });
+for (const c of ['picket', 'destroyer', 'capital', 'craft']) ENTRIES.push({ id: 'void:' + c, file: 'void_' + c + '.glb', race: 'void', cls: c });
+YD.statics.forEach((s, i) => ENTRIES.push({ id: 'static:' + i, file: s.file, race: s.race, cls: null, st: s }));
+const byId = id => ENTRIES.find(e => e.id === id);
+const raceName = r => r === 'static' ? 'Independent' : (YD.races[r] || {}).name || r;
+const raceCol = r => r === 'static' ? '#7fd3e6' : (YD.races[r] || {}).col || '#ccc';
+function titleOf(e) {
+  if (e.st) return e.st.title;
+  if (e.race === 'void') return VOID_NAMES[e.cls];
+  const d = (YD.design[e.race] || {})[e.cls]; return raceName(e.race).split(' ')[0] + ' ' + YD.classes[e.cls].name.toLowerCase();
+}
+function shapeOf(e) { const d = (YD.design[e.race] || {})[e.cls]; return d ? d[0] : ''; }
+let CUR = null, OPEN = null, MODE = 'one';
+function renderList() {
+  const q = $('#q').value.trim().toLowerCase(), L = $('#list'); let h = '';
+  const grp = (title, races) => {
+    let g = '';
+    for (const r of races) {
+      const es = ENTRIES.filter(e => !e.st && e.race === r && (!q || (raceName(r) + ' ' + titleOf(e) + ' ' + shapeOf(e) + ' ' + e.cls).toLowerCase().includes(q)));
+      if (!es.length) continue; const open = OPEN === r || !!q;
+      g += '<div class="race' + (open ? ' open' : '') + '"><button type="button" data-race="' + r + '" aria-expanded="' + open + '"><span class="sw" style="color:' + raceCol(r) + '"></span><span class="nm">' + esc(raceName(r)) + '</span><span class="tr">' + esc((YD.races[r] || {}).tier || '') + '</span></button>'
+        + (open ? '<div class="cls">' + es.map(e => '<button type="button" data-id="' + e.id + '" aria-pressed="' + (CUR && CUR.id === e.id && MODE === 'one') + '">' + esc(e.race === 'void' ? VOID_NAMES[e.cls] : YD.classes[e.cls].name.replace('Capital ship', 'Capital').replace('Strike craft', 'Craft')) + '</button>').join('') + '</div>' : '') + '</div>';
+    }
+    if (g) h += '<div class="grp"><h2>' + title + '</h2>' + g + '</div>';
+  };
+  grp('The Concord', CONCORD); grp('The Dominion', DOMINION); grp('The Old Void', ['void']);
+  const st = ENTRIES.filter(e => e.st && (!q || (e.st.title + ' ' + e.st.sub).toLowerCase().includes(q)));
+  if (st.length) h += '<div class="grp"><h2>Stations and the Architects</h2><div class="cls" style="padding-left:8px">' + st.map(e => '<button type="button" data-id="' + e.id + '" aria-pressed="' + (CUR && CUR.id === e.id) + '">' + esc(e.st.title) + '</button>').join('') + '</div></div>';
+  L.innerHTML = h || '<p class="foot" style="padding:10px">Nothing matches.</p>';
+}
+$('#list').addEventListener('click', e => {
+  const r = e.target.closest('[data-race]'), b = e.target.closest('[data-id]');
+  if (b) { show(byId(b.dataset.id)); return; }
+  if (r) { OPEN = OPEN === r.dataset.race ? null : r.dataset.race; renderList(); if (OPEN && (!CUR || CUR.race !== OPEN)) show(ENTRIES.find(x => x.race === OPEN && x.cls === 'destroyer') || ENTRIES.find(x => x.race === OPEN)); }
+});
+$('#q').addEventListener('input', renderList);
+/* ---------- the hangar ---------- */
+const cv = $('#cv'), R = new T.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true });
+R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 0.85;
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(38, 1, 0.05, 200000);
+const ctl = new T.OrbitControls(cam, cv); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.autoRotate = true; ctl.autoRotateSpeed = 0.6; ctl.screenSpacePanning = true;
+// light: a studio of soft panels for reflections, a warm key and a cool rim
+function studioEnv() {
+  const s = new T.Scene(), box = new T.Mesh(new T.BoxGeometry(10, 10, 10), new T.MeshBasicMaterial({ color: 0x10141c, side: T.BackSide })); s.add(box);
+  const panel = (c, i, x, y, z, w, h) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+  panel(0xffe2c0, 2.4, 0, 4.9, 0, 6, 3); panel(0xbfd8ff, 1.3, -4.9, 1, 1, 3, 4); panel(0xffd0a0, 1.1, 4.9, 0.5, -2, 3, 3); panel(0x8ab8ff, 0.7, 0, -1, 4.9, 4, 2);
+  const pm = new T.PMREMGenerator(R), rt = pm.fromScene(s, 0.04); pm.dispose(); return rt.texture;
+}
+const ENV = studioEnv(); scene.environment = ENV;
+const key = new T.DirectionalLight(0xfff0dc, 1.5), rim = new T.DirectionalLight(0x8ab8ff, 1.0), fill = new T.AmbientLight(0x404858, 0.35);
+key.position.set(3, 4, 2); rim.position.set(-3, 1, -4); scene.add(key, rim, fill);
+// the deep-space backdrop: stars and a faint band
+const stars = (() => { const n = 5000, p = new Float32Array(n * 3), c = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const u = Math.random() * 2 - 1, a = Math.random() * 6.283, r = Math.sqrt(1 - u * u), band = Math.random() < 0.45; const y = band ? (Math.random() - 0.5) * 0.25 : u;
+    const rr = Math.sqrt(1 - y * y); p.set([rr * Math.cos(a) * 90000, y * 90000, rr * Math.sin(a) * 90000], i * 3); const w = 0.5 + Math.random() * 0.5, t = Math.random(); c.set([w * (t < 0.2 ? 0.8 : 1), w * (t < 0.2 ? 0.85 : 0.95), w * (t > 0.85 ? 0.75 : 1)], i * 3); }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('color', new T.BufferAttribute(c, 3));
+  return new T.Points(g, new T.PointsMaterial({ size: 1.6, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false })); })();
+scene.add(stars);
+const glowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); })();
+const sprite = (col, size, op = 1) => { const s = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: col, transparent: true, opacity: op, blending: T.AdditiveBlending, depthWrite: false })); s.scale.set(size, size, 1); s.userData.glow = true; return s; };
+const OPT = { spin: true, sys: false, lights: true, wire: false, space: false };
+function setSpace(on) {
+  OPT.space = on; scene.background = new T.Color(on ? 0x010102 : 0x07080b); stars.visible = true;
+  scene.environment = on ? null : ENV; key.intensity = on ? 2.6 : 1.5; rim.intensity = on ? 0.3 : 1.0; fill.intensity = on ? 0.08 : 0.35;
+}
+setSpace(false);
+/* ---------- loading models ---------- */
+const loader = new T.GLTFLoader(), CACHE = {}, SIZE = {};
+function loadGLB(file) {
+  if (CACHE[file]) return CACHE[file];
+  return CACHE[file] = fetch((window.YARD_MODELS || 'models/') + file).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(buf => new Promise((ok, no) => {
+    SIZE[file] = buf.byteLength; loader.parse(buf, '', g => {
+      const top = g.scene.children[0], x = (top && top.userData) || {}, k = x.emitK || 6;
+      g.scene.traverse(o => { if (o.isMesh && o.material) { const m = o.material; m.emissiveIntensity = k * 0.4; for (const t of [m.map, m.emissiveMap]) if (t) t.encoding = T.LinearEncoding; if (m.map) m.map.anisotropy = 8; m.needsUpdate = true; } });
+      g.info = x; ok(g); }, no); }));
+}
+/* One model, dressed the way the game dresses it: engine glows, running lights and nav lights, spinning parts. */
+function dress(g, e) {
+  const root = g.scene.clone(true), info = { sys: {}, lights: [], engines: [], spin: [], meshes: 0, tris: 0, mats: new Set(), tex: new Set() };
+  const box = new T.Box3().setFromObject(root), sz = box.getSize(new T.Vector3()), L = Math.max(sz.x, sz.y, sz.z), marks = [];
+  const eng = new T.Color(YD.eng[e.race] || '#ffffff');
+  root.traverse(o => {
+    const n = o.name || '';
+    if (o.isMesh) { info.meshes++; const gm = o.geometry; info.tris += gm.index ? gm.index.count / 3 : gm.attributes.position.count / 3; info.mats.add(o.material); for (const t of ['map', 'emissiveMap', 'normalMap', 'roughnessMap', 'metalnessMap']) if (o.material[t] && o.material[t].image) info.tex.add(o.material[t].image.width + '×' + o.material[t].image.height); }
+    if (n.endsWith('_mesh')) return;
+    if (n.startsWith('SYS_')) { const id = n.slice(4).split('.')[0]; (info.sys[id] = info.sys[id] || []).push(o); }
+    else if (n.startsWith('SPIN_')) info.spin.push({ o, axis: o.userData.spinAxis || 'z', s: o.userData.spinSpeed || 0.2 });
+    else if (!o.isMesh && /^(ENG_|LIGHT_|NAV_)/.test(n)) marks.push(o);
+  });
+  for (const o of marks) {
+    const n = o.name, u = o.userData || {}; let l;
+    if (n.startsWith('ENG_')) { l = sprite(eng, u.size || L * 0.06, 0.95); info.engines.push(l); }
+    else if (n.startsWith('NAV_')) { l = sprite(n === 'NAV_P' ? 0xff3a2a : n === 'NAV_S' ? 0x3aff7a : 0xffffff, Math.max(0.6, L * 0.02)); info.lights.push(l); l.userData.blink = n; }
+    else { l = sprite(new T.Color(u.color || '#ffffff'), u.size || 2, u.opacity == null ? 1 : u.opacity); info.lights.push(l); }
+    l.position.copy(o.position); o.parent.add(l);
+  }
+  root.userData.info = info; root.userData.L = L; root.userData.box = box; return root;
+}
+/* ---------- showing it ---------- */
+let STAGE = new T.Group(); scene.add(STAGE); let ITEMS = [], PICKS = [], FIT = null;
+function clearStage() { scene.remove(STAGE); STAGE = new T.Group(); scene.add(STAGE); ITEMS = []; PICKS = []; $('#tags').innerHTML = ''; }
+async function show(e) {
+  if (!e) return; MODE = 'one'; CUR = e; OPEN = e.st ? OPEN : e.race; renderList(); setModeBtns(); $('#load').hidden = false;
+  try {
+    const g = await loadGLB(e.file); if (CUR !== e || MODE !== 'one') return;
+    clearStage(); const m = dress(g, e); STAGE.add(m); ITEMS = [{ e, m }]; m.traverse(o => { if (o.isMesh) PICKS.push(o); });
+    frame([m], true); applyOpts(); heading(e, m); specFor(e, m);
+  } catch (err) { $('#hName').textContent = 'Could not load ' + e.file; }
+  $('#load').hidden = true;
+}
+async function lineup(kind) {
+  if (!CUR || CUR.st) return; MODE = kind; setModeBtns(); renderList(); $('#load').hidden = false;
+  const want = kind === 'race' ? ENTRIES.filter(x => !x.st && x.race === CUR.race) : ENTRIES.filter(x => !x.st && x.cls === CUR.cls && x.race !== 'void');
+  const got = await Promise.all(want.map(x => loadGLB(x.file).then(g => ({ e: x, g })).catch(() => null)));
+  if (MODE !== kind) return; clearStage(); let x0 = 0; const ms = [];
+  const items = got.filter(Boolean).map(o => ({ e: o.e, m: dress(o.g, o.e) }));
+  if (kind === 'race') items.sort((a, b) => a.m.userData.L - b.m.userData.L);
+  for (const it of items) { const b = it.m.userData.box, sz = b.getSize(new T.Vector3()), c = b.getCenter(new T.Vector3()), gap = Math.max(4, sz.x * 0.25);
+    it.m.position.set(x0 + sz.x / 2 - c.x, -c.y, -c.z); x0 += sz.x + gap; STAGE.add(it.m); ms.push(it.m); ITEMS.push(it); it.m.traverse(o => { if (o.isMesh) PICKS.push(o); }); }
+  STAGE.position.x = -x0 / 2; frame(ms, false); applyOpts(); ctl.autoRotate = false; setT('spin', false);
+  for (const it of ITEMS) { const t = document.createElement('span'); t.textContent = (kind === 'race' ? (it.e.race === 'void' ? VOID_NAMES[it.e.cls] : YD.classes[it.e.cls].name) : raceName(it.e.race).split(' ')[0]) + ' · ' + km(it.m.userData.L); it.tag = t; $('#tags').appendChild(t); }
+  $('#hName').textContent = kind === 'race' ? raceName(CUR.race) + ': the fleet' : YD.classes[CUR.cls].name + 's of every race';
+  $('#hSub').textContent = 'At true scale · ' + ITEMS.length + ' models · drag to turn, scroll to zoom'; $('#hScale').textContent = '';
+  specLineup(kind); $('#load').hidden = true;
+}
+function setModeBtns() { $('#m-race').setAttribute('aria-pressed', MODE === 'race'); $('#m-cls').setAttribute('aria-pressed', MODE === 'cls'); $('#m-cls').disabled = !CUR || CUR.st || CUR.race === 'void'; $('#m-race').disabled = !CUR || !!CUR.st; }
+$('#m-race').addEventListener('click', () => MODE === 'race' ? show(CUR) : lineup('race'));
+$('#m-cls').addEventListener('click', () => MODE === 'cls' ? show(CUR) : lineup('cls'));
+function frame(ms, centre) {
+  const box = new T.Box3(); for (const m of ms) box.expandByObject(m);
+  if (centre && ms.length === 1) { const c = box.getCenter(new T.Vector3()); ms[0].position.sub(c); box.translate(c.clone().negate()); }
+  const s = box.getBoundingSphere(new T.Sphere()), sz = box.getSize(new T.Vector3()), vf = T.MathUtils.degToRad(cam.fov) / 2, hf = Math.atan(Math.tan(vf) * cam.aspect);
+  const d = ms.length > 1 ? Math.max(sz.x / 2 / Math.tan(hf), sz.z / 2 / Math.tan(vf)) * 1.05 + sz.y : s.radius / Math.sin(Math.min(vf, hf)) * 0.9;
+  FIT = { c: s.center.clone().add(STAGE.position), d, r: s.radius }; cam.near = Math.max(0.01, s.radius / 500); cam.far = s.radius * 4000; cam.updateProjectionMatrix();
+  ctl.target.copy(FIT.c); cam.position.copy(FIT.c).add((ms.length > 1 ? new T.Vector3(0, 0.85, 0.6) : new T.Vector3(0.75, 0.42, 0.95)).normalize().multiplyScalar(d)); ctl.minDistance = s.radius * 0.15; ctl.maxDistance = d * 6; ctl.update();
+  key.position.copy(FIT.c).add(new T.Vector3(3, 4, 2).multiplyScalar(s.radius)); rim.position.copy(FIT.c).add(new T.Vector3(-3, 1, -4).multiplyScalar(s.radius));
+}
+const km = L => { const m = L * 100; return m >= 1000 ? (m / 1000).toFixed(m >= 10000 ? 0 : 1) + ' km' : Math.round(m / 10) * 10 + ' m'; };
+function heading(e, m) {
+  $('#hName').textContent = titleOf(e);
+  $('#hSub').textContent = e.st ? e.st.sub : (e.race === 'void' ? 'Void fauna · ' + (YD.design.void[e.cls] || [''])[0] : raceName(e.race) + ' · ' + (YD.races[e.race] || {}).tier + (shapeOf(e) ? ' · ' + shapeOf(e) : ''));
+  const sz = m.userData.box.getSize(new T.Vector3()); $('#hScale').innerHTML = 'Length ' + km(Math.max(sz.z, sz.x)) + '<br>' + km(sz.x) + ' × ' + km(sz.y) + ' × ' + km(sz.z);
+}
+/* ---------- the spec sheet ---------- */
+function specFor(e, m) {
+  const I = m.userData.info, S = $('#spec'), tex = [...I.tex], file = SIZE[e.file] ? (SIZE[e.file] / 1048576).toFixed(1) + ' MB' : '';
+  const model = '<div><h4>The model</h4><dl class="grid"><dt>File</dt><dd>models/' + esc(e.file) + (file ? ' · ' + file : '') + '</dd><dt>Triangles</dt><dd>' + Math.round(I.tris).toLocaleString('en-US') + '</dd><dt>Meshes</dt><dd>' + I.meshes + ' · ' + I.mats.size + ' material' + (I.mats.size > 1 ? 's' : '') + '</dd><dt>Textures</dt><dd>' + (tex.length ? esc([...new Set(tex)].join(', ')) : 'none') + '</dd><dt>Lights</dt><dd>' + I.lights.length + ' lights · ' + I.engines.length + ' engine glows' + (I.spin.length ? ' · ' + I.spin.length + ' turning parts' : '') + '</dd></dl></div>';
+  const sysIds = Object.keys(I.sys).sort((a, b) => Object.keys(SYS).indexOf(sysKey(a)) - Object.keys(SYS).indexOf(sysKey(b)));
+  const sys = sysIds.length ? '<div><h4>Systems you can target</h4><div class="sys" id="sysl">' + sysIds.map(id => { const k = SYS[sysKey(id)] || [id, '#ccc', '']; return '<button type="button" data-sys="' + id + '"><i style="background:' + k[1] + '"></i><span>' + esc(k[0]) + (/\d$/.test(id) ? ' ' + id.match(/\d+$/)[0] : '') + '</span><small>SYS_' + esc(id) + '</small></button>'; }).join('') + '</div></div>' : '';
+  if (e.st) { S.innerHTML = '<div><div class="eb">' + esc(e.st.sub) + '</div><h3>' + esc(e.st.title) + '</h3></div><p>' + esc(e.st.text) + '</p>' + sys + model + '<p class="foot">One Blender unit is 100 m.' + (e.st.file === 'static_gate.glb' ? ' The game shows the Gate 45 times this size, far off in the dead star\'s well.' : '') + '</p>'; bindSys(); return; }
+  const F = YD.races[e.race], C = YD.classes[e.cls], t = F.t || 0, d = (YD.design[e.race] || {})[e.cls];
+  const struct = Math.round(C.struct * DM(t)), shot = 10 * C.gun * DM(t), sig = C.sig * (F.sig || 1), cruise = C.cruise / 10, guns = C.guns || 0;
+  const bar = (lbl, v, max, txt) => '<div class="bar"><span>' + lbl + '</span><span class="tr"><i style="width:' + Math.max(3, Math.min(100, v / max * 100)) + '%"></i></span><span>' + txt + '</span></div>';
+  const kind = F.kind === 'rail' ? 'railgun' : 'maser';
+  const blocName = e.race === 'void' ? 'The Old Void' : F.bloc === 'concord' ? 'The Concord' : 'The Dominion';
+  S.innerHTML = '<div><div class="eb" style="color:' + F.col + '">' + esc(blocName) + ' · ' + esc(F.name) + ' · ' + esc(F.tier) + '</div><h3>' + esc(titleOf(e)) + '</h3></div>'
+    + (d ? '<p class="note"><b style="color:var(--ink)">' + esc(d[0]) + '.</b> ' + esc(d[1]) + '</p>' : '')
+    + '<p>' + esc(C.blurb || '') + '</p>'
+    + '<div><h4>In the game</h4><div class="bars">'
+    + bar('Structure', struct, 1000 * DM(4), struct.toLocaleString('en-US'))
+    + bar('Firepower', guns * shot, 4 * 10 * 1.9 * DM(4), guns ? guns + ' × ' + Math.round(shot) : '—')
+    + bar('Speed', cruise, 4, cruise.toFixed(1) + ' km/s')
+    + bar('Signature', sig, 2, '×' + sig.toFixed(2))
+    + bar('Sensor range', C.range || 0, 1800, ((C.range || 0) / 10).toFixed(0) + ' km')
+    + '</div></div>'
+    + '<dl class="grid"><dt>Guns</dt><dd>' + (guns ? guns + ' ' + kind + ' batter' + (guns > 1 ? 'ies' : 'y') + ', ' + Math.round(shot) + ' a shot' : 'none') + '</dd>'
+    + '<dt>Missiles</dt><dd>' + (C.msl && F.msl ? F.msl.name + ': salvoes of ' + F.msl.salvo + ', ' + F.msl.dmg + ' each' : 'none') + '</dd>'
+    + '<dt>Point defence</dt><dd>' + (F.pd ? Math.max(1, Math.round(F.pd.n * (C.pdMul || 1))) + ' mount' + (Math.round(F.pd.n * (C.pdMul || 1)) > 1 ? 's' : '') + ', ' + F.pd.range / 10 + ' km' : 'none') + '</dd>'
+    + '<dt>Damping field</dt><dd>' + (C.damp ? (C.damp.r / 10).toFixed(0) + ' km, strength ' + C.damp.s : 'none') + '</dd>'
+    + '<dt>Jump</dt><dd>' + (C.charge ? 'charge ' + C.charge + ' s, spool ' + C.spool + ' s' : '—') + '</dd>'
+    + '<dt>Bounty</dt><dd>¢' + (C.bounty || 0).toLocaleString('en-US') + ' base</dd></dl>'
+    + '<div><h4>' + esc(F.name) + '</h4><p>' + esc(YD.lore[e.race] || '') + '</p></div>' + sys + model + foot();
+  bindSys();
+}
+function specLineup(kind) {
+  const rows = ITEMS.map(it => '<dt>' + esc(kind === 'race' ? (it.e.race === 'void' ? VOID_NAMES[it.e.cls] : YD.classes[it.e.cls].name) : raceName(it.e.race)) + '</dt><dd>' + km(it.m.userData.L) + ' · ' + Math.round(it.m.userData.info.tris).toLocaleString('en-US') + ' triangles</dd>').join('');
+  $('#spec').innerHTML = '<div><div class="eb">Line-up at true scale</div><h3>' + esc($('#hName').textContent) + '</h3></div><p>' + (kind === 'race' ? 'Every hull ' + esc(raceName(CUR.race)) + ' fly, smallest to largest, side by side at their real sizes.' : 'Every race\'s ' + esc(YD.classes[CUR.cls].name.toLowerCase()) + ', side by side at real size. Same job, ten ways of doing it.') + ' Click one to open it.</p><dl class="grid">' + rows + '</dl>' + foot();
+}
+const foot = () => '<p class="foot">Numbers are the game\'s own, for a ship in good repair. Damage per shot scales with tier; structure is before armour. One Blender unit is 100 m.</p>';
+let SEL_SYS = null;
+function bindSys() { const l = $('#sysl'); if (!l) return; l.addEventListener('click', ev => { const b = ev.target.closest('[data-sys]'); if (!b) return; SEL_SYS = SEL_SYS === b.dataset.sys ? null : b.dataset.sys; l.querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.sys === SEL_SYS)); applyOpts(); }); }
+/* ---------- view options ---------- */
+const HI = new Map();
+function hiMat(col) { if (!HI.has(col)) HI.set(col, new T.MeshStandardMaterial({ color: 0x111111, emissive: new T.Color(col), emissiveIntensity: 1.1, roughness: 0.6, metalness: 0.1 })); return HI.get(col); }
+function applyOpts() {
+  for (const it of ITEMS) {
+    const I = it.m.userData.info, sysOf = new Map();
+    for (const id in I.sys) for (const n of I.sys[id]) n.traverse(o => { if (o.isMesh) sysOf.set(o, id); });
+    it.m.traverse(o => {
+      if (o.isMesh) {
+        if (!o.userData.mat0) o.userData.mat0 = o.material;
+        const id = sysOf.get(o), on = id && (OPT.sys || SEL_SYS === id);
+        o.material = on ? hiMat((SYS[sysKey(id)] || [0, '#ffffff'])[1]) : o.userData.mat0;
+        o.material.wireframe = OPT.wire;
+      }
+      if (o.isSprite && o.userData.glow) o.visible = OPT.lights;
+    });
+  }
+}
+function setT(k, v) { const b = document.querySelector('[data-t="' + k + '"]'); if (b) b.setAttribute('aria-pressed', v); }
+function tool(k) {
+  if (k === 'reset') { if (ITEMS.length) frame(ITEMS.map(i => i.m), false); return; }
+  if (k === 'shot') { shot(); return; }
+  OPT[k] = !OPT[k]; setT(k, OPT[k]);
+  if (k === 'spin') ctl.autoRotate = OPT.spin; else if (k === 'space') setSpace(OPT.space); else applyOpts();
+}
+document.querySelector('.tools').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) tool(b.dataset.t); });
+addEventListener('keydown', e => {
+  if (e.target.closest('input')) return; const k = e.key.toLowerCase(), M = { t: 'spin', s: 'sys', l: 'lights', w: 'wire', b: 'space', r: 'reset', p: 'shot' };
+  if (M[k]) { tool(M[k]); e.preventDefault(); } else if (k === 'u') $('#m-race').click(); else if (k === 'i') $('#m-cls').click();
+  else if (k === 'arrowdown' || k === 'arrowup') { const L = ENTRIES.filter(x => !x.st && x.race === (CUR && CUR.race)); const i = L.indexOf(CUR); if (i >= 0) show(L[(i + (k === 'arrowdown' ? 1 : L.length - 1)) % L.length]); e.preventDefault(); }
+});
+function shot() {
+  R.render(scene, cam); const a = document.createElement('a'); a.href = cv.toDataURL('image/png');
+  a.download = 'Valkyrie ' + ($('#hName').textContent || 'ship').replace(/[^\w .'-]/g, '') + '.png'; a.click();
+}
+/* ---------- pointing at things ---------- */
+const ray = new T.Raycaster(), mouse = new T.Vector2(); let downAt = null;
+cv.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; cv.classList.add('drag'); });
+addEventListener('pointerup', e => {
+  cv.classList.remove('drag');
+  if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) < 4 && MODE !== 'one') { const h = pick(e); if (h) { const it = ITEMS.find(i => { let o = h.object; while (o) { if (o === i.m) return true; o = o.parent; } return false; }); if (it) show(it.e); } }
+  downAt = null;
+});
+function pick(e) {
+  const r = cv.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(mouse, cam);
+  return ray.intersectObjects(PICKS, false)[0] || null;
+}
+cv.addEventListener('pointermove', e => {
+  const tip = $('#tip'); if (downAt) { tip.hidden = true; return; }
+  const h = pick(e); if (!h) { tip.hidden = true; return; }
+  let o = h.object, id = null; while (o && !id) { if (o.name && o.name.startsWith('SYS_')) id = o.name.slice(4).split('.')[0]; o = o.parent; }
+  const r = cv.getBoundingClientRect(); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px';
+  if (id) { const k = SYS[sysKey(id)] || [id, '', '']; tip.innerHTML = '<b>' + esc(k[0]) + '</b>' + esc(k[2]); tip.hidden = false; }
+  else if (MODE !== 'one') { const it = ITEMS.find(i => { let q = h.object; while (q) { if (q === i.m) return true; q = q.parent; } return false; }); if (it) { tip.innerHTML = '<b>' + esc(titleOf(it.e)) + '</b>Click to open it.'; tip.hidden = false; } }
+  else { tip.innerHTML = '<b>Hull</b>Structure and armour: no single system.'; tip.hidden = false; }
+});
+cv.addEventListener('pointerleave', () => { $('#tip').hidden = true; });
+/* ---------- the loop ---------- */
+function resize() { const w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.floor(w * R.getPixelRatio()) || cv.height !== Math.floor(h * R.getPixelRatio())) { R.setSize(w, h, false); cam.aspect = w / Math.max(1, h); cam.updateProjectionMatrix(); } }
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; resize(); ctl.update();
+  for (const it of ITEMS) { const I = it.m.userData.info;
+    for (const s of I.spin) s.o.rotation[s.axis] += s.s * dt;
+    for (const l of I.lights) if (l.userData.blink) l.material.opacity = (Math.sin(now / 400 + (l.userData.blink === 'NAV_T' ? 2 : 0)) > 0.2) ? 1 : 0.15;
+    for (const g of I.engines) g.material.opacity = 0.8 + 0.2 * Math.sin(now / 90 + g.position.x); }
+  stars.position.copy(cam.position);
+  if (ITEMS.length > 1) { const v = new T.Vector3(), r = cv.getBoundingClientRect(); ITEMS.forEach((it, i) => { if (!it.tag) return; const b = it.m.userData.box, sz = b.getSize(new T.Vector3()), lo = ITEMS.length > 5 && i % 2; it.tag.style.transform = lo ? 'translate(-50%,40%)' : ''; if (lo) v.set(0, 0, sz.z * 0.55); else v.set(0, sz.y * 0.6, -sz.z * 0.5); it.m.localToWorld(v); v.project(cam); it.tag.style.left = ((v.x + 1) / 2 * r.width) + 'px'; it.tag.style.top = ((1 - v.y) / 2 * r.height) + 'px'; it.tag.style.display = v.z < 1 ? '' : 'none'; }); }
+  R.render(scene, cam); requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+OPEN = 'seraphine'; renderList(); setModeBtns(); show(byId('seraphine:capital'));
+window.__yard = { show, lineup, tool, byId, ENTRIES, get ITEMS() { return ITEMS; }, get CUR() { return CUR; } };
+</script>
+</body>
+</html>
